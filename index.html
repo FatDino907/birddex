@@ -183,6 +183,24 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
  nav.tabs .tab{flex-direction:row;gap:8px;padding:9px}
 }
 
+/* v0.3 painted badges, cue & filter modes */
+.tile .sbadge{position:absolute;right:5px;bottom:5px;width:44px;height:44px;filter:drop-shadow(0 1px 2px rgba(30,20,10,.45))}
+.tilecue{font:italic 12.5px/1.25 var(--fbody);color:var(--rust);padding:0 2px;overflow-wrap:anywhere}
+.shead{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
+.shead .sbadge{width:76px;height:76px;flex:0 0 auto}
+.shead h2{font-size:27px;line-height:1.05}
+.shead .sci{margin-top:2px}
+.cue{font-style:italic;font-size:16px!important;color:var(--rust)!important}
+.cue small{display:block;font-style:normal;font-size:13px;color:var(--ink2);margin-top:2px}
+.spots{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.spots span{display:inline-flex;align-items:center;gap:3px;border:1.1px solid var(--line);border-radius:3px;padding:1px 7px;background:var(--panel);font-size:13.5px}
+.spots svg{width:13px;height:13px;color:var(--rust)}
+.modes{display:flex;align-items:center;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.modes .ml{font:italic 14px var(--fhead);color:var(--ink2);margin-right:2px}
+.mode{border:1.2px solid var(--ink2);border-radius:3px;background:var(--paper2);color:var(--ink);font:15px var(--fhead);padding:3px 11px;box-shadow:1px 1px 0 rgba(54,38,26,.14)}
+.mode.on{background:var(--rust);border-color:var(--ink);color:#fbf1dc}
+.tilecue{padding-right:46px}
+.stamp{left:8px;right:auto;bottom:auto;top:8px}
 </style>
 </head>
 <body>
@@ -238,9 +256,10 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 </header>
 <main>
 <section class="view" id="v-guide" aria-label="Field guide">
-  <div class="plate"><img src="img/birdbanner.webp" alt="Watercolor of a misty Southeast Alaska shoreline with an eagle, hummingbird, thrush and heron"><div class="cap"><b>Ketchikan Bird Guide</b><span>18 Southeast Alaska birds · residents &amp; migrants through the year</span></div></div>
+  <div class="plate"><img src="img/birdbanner.webp" alt="Watercolor of a misty Southeast Alaska shoreline with an eagle, hummingbird, thrush and heron"><div class="cap"><b>Ketchikan Bird Guide</b><span>24 Southeast Alaska birds · residents &amp; migrants through the year</span></div></div>
   <input class="search" id="q" type="search" placeholder="Search birds, habitat…" aria-label="Search birds">
-  <div class="chips" id="filters" role="group" aria-label="Season & migration filter"></div>
+  <div class="modes" id="modes" role="group" aria-label="Filter by"><span class="ml">Filter by</span><button class="mode on" data-mode="season" aria-pressed="true">Season</button><button class="mode" data-mode="habitat" aria-pressed="false">Habitat</button><button class="mode" data-mode="now" aria-pressed="false">Right now</button></div>
+  <div class="chips" id="filters" role="group" aria-label="Season, habitat & right now filter"></div>
   <div class="fam"><h2>Field Guide</h2><span id="guideCount"></span></div>
   <div class="grid" id="grid"></div>
   <p class="foot">Bars under each bird show its 12-month Ketchikan timeline (January → December). A ✓ stamp means you have logged it.</p>
@@ -285,7 +304,7 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
   <div class="jpage">
     <h2>About <span data-app-name>BirdDex</span></h2>
     <p><b data-app-name>BirdDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Bird Watching &amp; Migration field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the wild plant &amp; berry guide.</p>
-    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this prototype (v0.1)</h4><ul><li>18 Ketchikan birds with photos, field ID, habitat, calls and local spots</li><li>Season &amp; migration filters and a 12-month timeline for each bird</li><li>Month-by-month Ketchikan migration calendar</li><li>Personal sighting journal and life-list checklist, saved offline</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.3)</h4><ul><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters and a 12-month timeline for each bird</li><li>Month-by-month Ketchikan migration calendar</li><li>Personal sighting journal and life-list checklist, saved offline</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-wing"/></svg>Coming later</h4><ul><li>Camera photo ID and bird-call audio ID helpers</li><li>Migration alerts before spring and fall peaks</li><li>Links from the book’s seasonal Field Notes pages via QR codes</li></ul></div>
     <div class="sec warn"><h4><svg><use href="#i-safety"/></svg>Respect wildlife</h4><p>Watch from a distance, keep dogs leashed near nesting birds and tide flats, and never disturb nests.</p></div>
     <p class="note">Timelines are typical patterns for the Ketchikan area and shift a little from year to year.</p>
@@ -306,8 +325,8 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.1", storageKey: "birddex" };
-const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
+const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.3", storageKey: "birddex" };
+const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "merganser": "Bengt Nyman from Vaxholm, Sweden, CC BY 2.0, via Wikimedia Commons", "robin": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "sparrow": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "oyc": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons", "loon": "John Picken from Chicago, USA, CC BY 2.0, via Wikimedia Commons", "sapsucker": "Kevin Cole from Pacific Coast, USA, CC BY 2.0, via Wikimedia Commons"};
 
 const BIRDS = [
  {id:"rufous", n:"Rufous Hummingbird", s:"Selasphorus rufus", m:[0,0,0,3,3,3,3,2,1,0,0,0], t:["spring","summer"], st:"Spring & summer breeder", hab:"Salmonberry and blueberry thickets, forest edges, gardens and hummingbird feeders.", fid:"The male glows copper-orange all over with a fiery red-orange throat (gorget). Females and young are green above with rufous sides and a speckled throat. Tiny, fast, and famously feisty.", call:"Sharp “chip” notes, a buzzy chatter while chasing rivals, and a metallic wing trill from the male’s dive display.", tip:"Watch salmonberry blossoms in May — rufous hummingbirds follow the bloom north along the coast.", spots:["Ward Lake","Herring Cove","Home garden feeders"]},
@@ -327,9 +346,19 @@ const BIRDS = [
  {id:"kingfisher", n:"Belted Kingfisher", s:"Megaceryle alcyon", m:[2,2,3,3,3,3,3,3,3,3,2,2], t:["resident","winter"], st:"Year-round resident", hab:"Creeks, shorelines, harbors, and lakes with perches over water.", fid:"Blue-gray above with a shaggy crest, white collar, and blue breast band; females also have a rusty belly band. Large head and bill.", call:"Loud, dry rattle, often given in flight.", tip:"Watch for hovering dives into the water, then a return to a favorite perch.", spots:["Ketchikan Creek","Thomas Basin harbor","Ward Lake"]},
  {id:"hermit", n:"Hermit Thrush", s:"Catharus guttatus", m:[0,0,0,2,3,3,3,2,2,1,0,0], t:["spring","summer","fall"], st:"Spring & summer breeder, fall migrant", hab:"Conifer and mixed forest understory, brushy edges.", fid:"Brown above with a reddish tail, spotted buff-white breast, and a thin eye-ring. Often flicks its wings and slowly raises its tail.", call:"A flute-like song that begins with a long clear note followed by rising and falling phrases.", tip:"Listen at dawn and dusk in May and June; the reddish tail is the best field mark.", spots:["Ward Lake","Perseverance Trail","Rainforest trails above town"]},
  {id:"junco", n:"Dark-eyed Junco", s:"Junco hyemalis", m:[3,3,3,3,3,3,3,3,3,3,3,3], t:["resident","winter"], st:"Year-round resident (Oregon form)", hab:"Forest edges, brush, yards, and feeders.", fid:"Oregon form: dark hood, rusty-brown back and sides, white belly, pink bill, and white outer tail feathers that flash in flight.", call:"A musical trill on one pitch, and sharp “tick” notes.", tip:"A familiar ground-feeder under feeders and along trails in winter.", spots:["Home feeders","Ward Lake","Neighborhood yards"]},
- {id:"kinglet", n:"Golden-crowned Kinglet", s:"Regulus satrapa", m:[3,3,3,3,3,3,3,3,3,3,3,3], t:["resident","winter"], st:"Year-round resident", hab:"Spruce and hemlock canopy and mid-story; joins winter chickadee flocks.", fid:"One of the smallest birds: olive-gray with a bold white eyebrow and a yellow crown bordered in black (orange center on males).", call:"Very high, thin “see-see-see” notes, easy to miss.", tip:"Watch for tiny birds flitting at the tips of conifer branches, constantly flicking their wings.", spots:["Ward Lake","Carlanna Lake trail","Perseverance Trail"]}
+ {id:"kinglet", n:"Golden-crowned Kinglet", s:"Regulus satrapa", m:[3,3,3,3,3,3,3,3,3,3,3,3], t:["resident","winter"], st:"Year-round resident", hab:"Spruce and hemlock canopy and mid-story; joins winter chickadee flocks.", fid:"One of the smallest birds: olive-gray with a bold white eyebrow and a yellow crown bordered in black (orange center on males).", call:"Very high, thin “see-see-see” notes, easy to miss.", tip:"Watch for tiny birds flitting at the tips of conifer branches, constantly flicking their wings.", spots:["Ward Lake","Carlanna Lake trail","Perseverance Trail"]},
+ {id:"merganser", n:"Common Merganser", s:"Mergus merganser", m:[3,3,3,3,2,2,2,2,2,3,3,3], t:["resident","winter"], st:"Year-round, most numerous in winter", hab:"Harbors, saltwater channels, river mouths, and lakes; family groups swim in lines along shorelines.", fid:"Large, slender duck. Males have a dark green head, bright white body with a salmon-pink wash, black back, and a thin red bill with a hooked tip. Females are gray with a rusty crested head and a clean white chin.", call:"Males give low, twanging notes; females give harsh croaks.", tip:"Look for the long, low profile and narrow serrated red bill; flocks often dive together.", spots:["Ketchikan Creek & Creek Street","Thomas Basin harbor","Ward Cove & Ward Creek estuary","Herring Cove"]},
+ {id:"robin", n:"American Robin", s:"Turdus migratorius", m:[1,1,3,3,3,3,3,3,2,2,1,1], t:["spring","summer","fall"], st:"Spring & summer breeder, a few in winter", hab:"Lawns, gardens, forest edges, and berry thickets.", fid:"Gray-brown above with a brick-red to orange breast, broken white eye-ring, and yellow bill. Runs and stops on lawns, cocking its head to listen for worms.", call:"A rich caroling song of rising and falling phrases: “cheer-up, cheerio, cheerily”.", tip:"One of the first singers at dawn in spring; listen from yards and park edges in April.", spots:["Home yard / feeders","Totem Bight State Historical Park","Saxman Totem Park","Ward Lake"]},
+ {id:"sparrow", n:"Song Sparrow", s:"Melospiza melodia", m:[3,3,3,3,3,3,3,3,3,3,3,3], t:["resident","winter"], st:"Year-round resident", hab:"Brushy shorelines, beach edges, thickets, and gardens.", fid:"Streaky brown sparrow with a long, rounded tail it pumps in flight. Heavy brown streaks on the breast usually meet in a central spot.", call:"Two or three clear notes followed by a buzzy trill.", tip:"Watch for the tail pump and listen along beach shrubs and shoreline trails.", spots:["Herring Cove","Mountain Point","Settlers Cove State Recreation Site","Home yard / feeders"]},
+ {id:"oyc", n:"Black Oystercatcher", s:"Haematopus bachmani", m:[2,2,3,3,3,3,3,3,2,2,2,2], t:["resident","summer"], st:"Year-round on rocky shores, nests in summer", hab:"Rocky shorelines, reefs, and offshore rocks.", fid:"All-black shorebird with a long, straight, bright orange-red bill, yellow eye with a red eye-ring, and pale pink legs.", call:"Loud, piercing whistled “wheep!” calls, often given in flight.", tip:"Scan wave-washed rocks at low tide; the orange bill stands out even at a distance.", spots:["Mountain Point","Settlers Cove State Recreation Site","Clover Passage","Herring Cove"]},
+ {id:"loon", n:"Common Loon", s:"Gavia immer", m:[3,3,3,3,2,1,1,1,2,3,3,3], t:["winter","spring","fall"], st:"Winter resident & migrant, mostly on salt water", hab:"Protected saltwater bays and channels in winter; lakes in summer elsewhere.", fid:"Large diving bird that rides low in the water. Breeding plumage has a black head, checkered black-and-white back, and striped neck band; winter birds are gray-brown above and white below with a stout gray bill.", call:"The haunting, yodeling wail and tremolo laugh, heard mostly on breeding lakes.", tip:"Loons dive for long stretches; wait and watch where they resurface.", spots:["Tongass Narrows","Clover Passage","Ward Cove & Ward Creek estuary","Mountain Point"]},
+ {id:"sapsucker", n:"Red-breasted Sapsucker", s:"Sphyrapicus ruber", m:[2,2,3,3,3,3,3,3,2,2,2,2], t:["resident","spring","summer"], st:"Year-round, more vocal in spring", hab:"Conifer and mixed forest, alder edges, and hemlock trunks.", fid:"Woodpecker with a bright red head, throat, and breast, black-and-white patterned back and wings, a white wing stripe, and a yellowish belly.", call:"Nasal, cat-like “meeah” calls and an irregular drumming pattern.", tip:"Look for neat rows of small sap wells drilled around trunks.", spots:["Ward Lake","Perseverance Trail","Deer Mountain","Carlanna Lake trail"]}
 ];
-const SPOTS = ["Ward Lake","Ketchikan Creek & Creek Street","Perseverance Trail","Herring Cove","Mountain Point","Tongass Narrows","Thomas Basin harbor","Carlanna Lake trail","Ward Cove & Ward Creek estuary","Clover Passage","Deer Mountain","Home yard / feeders","Other (type below)"];
+/* v0.3 extras: voice / call cue, habitat group, best Ketchikan viewing spots */
+const BIRD_EXTRA = {"rufous": {"cue": "CHIPPITY-chippity buzz; wings hum like a tiny motor", "cueNote": "Buzzing wing hum, chasing chips", "hg": "forest", "view": ["Ward Lake", "Totem Bight State Historical Park", "Home yard / feeders"]}, "eagle": {"cue": "kee-kee-kee KLEE-kee", "cueNote": "High, squeaky chirps, not a roar", "hg": "shore", "view": ["Ketchikan Creek & Creek Street", "Herring Cove", "Thomas Basin harbor", "Ward Cove & Ward Creek estuary"]}, "varied": {"cue": "one long, eerie whistled note", "cueNote": "A single drawn-out whistle from deep forest", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Deer Mountain", "Carlanna Lake trail"]}, "wren": {"cue": "a long, bubbling, tumbling song", "cueNote": "Endless bubbling cascade from the forest floor", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Carlanna Lake trail"]}, "crane": {"cue": "gar-OOO-oo, rolling bugle", "cueNote": "Rolling bugle from flocks overhead", "hg": "wetland", "view": ["Ward Cove & Ward Creek estuary", "Clover Passage"]}, "murrelet": {"cue": "keer, keer — high calls over the water", "cueNote": "Soft, high “keer” calls at dawn", "hg": "shore", "view": ["Tongass Narrows", "Clover Passage", "Mountain Point"]}, "heron": {"cue": "FRAHNK! — deep, harsh croak", "cueNote": "Deep croak when flushed", "hg": "shore", "view": ["Ward Cove & Ward Creek estuary", "Herring Cove", "Thomas Basin harbor", "Saxman Totem Park"]}, "jay": {"cue": "SHACK-shack-shack!", "cueNote": "Harsh scolding shack", "hg": "forest", "view": ["Ward Lake", "Totem Bight State Historical Park", "Home yard / feeders"]}, "raven": {"cue": "CRONK, cronk — deep and hollow", "cueNote": "Deep hollow cronk, plus clicks and knocks", "hg": "town", "view": ["Downtown & Creek Street", "Thomas Basin harbor", "Deer Mountain"]}, "chickadee": {"cue": "chick-a-dee-dee-dee", "cueNote": "Buzzy dee-dee-dee notes", "hg": "forest", "view": ["Ward Lake", "Settlers Cove State Recreation Site", "Home yard / feeders"]}, "scoter": {"cue": "mostly quiet; wings whistle in flight", "cueNote": "Whistling wings over the water", "hg": "shore", "view": ["Tongass Narrows", "Clover Passage", "Mountain Point"]}, "harlequin": {"cue": "high squeaks — the “sea mouse”", "cueNote": "Squeaky sea-mouse notes", "hg": "shore", "view": ["Herring Cove", "Mountain Point", "Settlers Cove State Recreation Site"]}, "siskin": {"cue": "zzzzzz-REEEET, rising buzzy zip", "cueNote": "Rising buzzy zip", "hg": "forest", "view": ["Home yard / feeders", "Ward Lake", "Totem Bight State Historical Park"]}, "dipper": {"cue": "a loud, ringing song over rushing water", "cueNote": "Loud song that carries over the creek", "hg": "fresh", "view": ["Ketchikan Creek & Creek Street", "Herring Cove", "Ward Lake"]}, "kingfisher": {"cue": "a dry, loud rattle", "cueNote": "Rattling call along the shore", "hg": "fresh", "view": ["Ketchikan Creek & Creek Street", "Ward Lake", "Herring Cove"]}, "hermit": {"cue": "ohhh… holy-holy… clear flute phrases", "cueNote": "Flute-like phrases at dawn and dusk", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Deer Mountain"]}, "junco": {"cue": "a musical trill on one pitch; sharp ticks", "cueNote": "One-pitch trill, like a sewing machine", "hg": "town", "view": ["Home yard / feeders", "Ward Lake", "Saxman Totem Park"]}, "kinglet": {"cue": "see-see-see, very high and thin", "cueNote": "Tiny high see-see-see", "hg": "forest", "view": ["Ward Lake", "Carlanna Lake trail", "Settlers Cove State Recreation Site"]}, "merganser": {"cue": "low croak (females); twang (males)", "cueNote": "Mostly quiet; harsh croak when flushed", "hg": "shore", "view": ["Ketchikan Creek & Creek Street", "Thomas Basin harbor", "Ward Cove & Ward Creek estuary"]}, "robin": {"cue": "cheer-up, cheerio, cheerily", "cueNote": "Cheerful caroling at dawn", "hg": "town", "view": ["Home yard / feeders", "Totem Bight State Historical Park", "Saxman Totem Park"]}, "sparrow": {"cue": "maids-maids-maids, put on the TEA-kettle-ettle", "cueNote": "Clear notes then a buzzy trill", "hg": "shore", "view": ["Herring Cove", "Mountain Point", "Settlers Cove State Recreation Site"]}, "oyc": {"cue": "WHEEP! wheep-wheep-wheep!", "cueNote": "Piercing whistle from the rocks", "hg": "shore", "view": ["Mountain Point", "Settlers Cove State Recreation Site", "Clover Passage"]}, "guillemot": {"cue": "eeeeee — thin, high whistle", "cueNote": "Thin high whistle near docks", "hg": "shore", "view": ["Thomas Basin harbor", "Tongass Narrows", "Clover Passage"]}, "loon": {"cue": "whooo-EEE-ooo, a haunting wail", "cueNote": "Haunting wail, mostly on breeding lakes", "hg": "shore", "view": ["Tongass Narrows", "Clover Passage", "Ward Cove & Ward Creek estuary"]}, "sapsucker": {"cue": "meeah — nasal, cat-like; uneven drumming", "cueNote": "Nasal mew and irregular drumming", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Deer Mountain"]}};
+BIRDS.forEach(b=>Object.assign(b, BIRD_EXTRA[b.id]||{}));
+
+const SPOTS = ["Ward Lake","Totem Bight State Historical Park","Settlers Cove State Recreation Site","Saxman Totem Park","Ketchikan Creek & Creek Street","Perseverance Trail","Herring Cove","Mountain Point","Tongass Narrows","Thomas Basin harbor","Carlanna Lake trail","Ward Cove & Ward Creek estuary","Clover Passage","Deer Mountain","Home yard / feeders","Other (type below)"];
 
 
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -385,38 +414,252 @@ function initCommon(){
 }
 
 
+/* v0.3 painted species badges: each bird gets its own silhouette + plumage colors */
+const INK = "#3b2a1a";
+const EYE = '<circle cx="0" cy="0" r="1.7" fill="#1d140c"/><circle cx=".55" cy="-.55" r=".55" fill="#fff"/>';
+const eye = (x,y,s=1) => '<g transform="translate('+x+' '+y+') scale('+s+')">'+EYE+'</g>';
+const perch = (y=86, x1=14, x2=86, moss=true) => '<path d="M'+x1+' '+y+' Q50 '+(y-3)+' '+x2+' '+(y-1)+'" stroke="#5a3a20" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M'+x1+' '+(y-1.3)+' Q50 '+(y-4.3)+' '+x2+' '+(y-2.3)+'" stroke="#8a6238" stroke-width="1.2" fill="none"/>'+(moss?'<path d="M'+(x1+6)+' '+(y-1)+' q3 -5 7 -2 M'+(x2-14)+' '+(y-2)+' q3 -5 6 -1" stroke="#4f6b3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>':'');
+const water = (y=80) => '<path d="M6 '+y+' Q20 '+(y-3)+' 34 '+y+' T62 '+y+' T94 '+y+'" stroke="#4f7d94" stroke-width="2" fill="none" opacity=".8"/><path d="M12 '+(y+7)+' Q26 '+(y+4)+' 40 '+(y+7)+' T68 '+(y+7)+' T90 '+(y+7)+'" stroke="#4f7d94" stroke-width="1.5" fill="none" opacity=".55"/>';
+const rock = () => '<path d="M8 92 Q14 70 36 68 Q58 64 74 72 Q94 76 92 92 Z" fill="#7d7568" stroke="'+INK+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 80 Q34 72 50 74 M60 72 Q74 72 84 80" stroke="#a39a8a" stroke-width="1.6" fill="none"/><path d="M10 90 Q30 86 52 89 T92 88" stroke="#5d6f55" stroke-width="2.4" fill="none" opacity=".7"/>';
+const legs = (pts, col="#3b2a1a") => pts.map(([x1,y1,x2,y2])=>'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+' M'+(x2-3)+' '+(y2+1)+' L'+x2+' '+y2+' L'+(x2+3)+' '+(y2+1)+'" stroke="'+col+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>').join("");
+
+/* perched songbird base, facing right; o overrides parts */
+function songbird(o){
+  const st = ' stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"';
+  let s = '';
+  s += '<path d="M30 52 L8 '+(o.tailUp?34:44)+' L12 '+(o.tailUp?40:50)+' L32 62 Z" fill="'+(o.tail||o.body)+'"'+st+'/>';
+  if(o.tailEdge) s += '<path d="M9 '+(o.tailUp?35:45)+' L13 '+(o.tailUp?40:50)+'" stroke="'+o.tailEdge+'" stroke-width="2.4" stroke-linecap="round"/>';
+  s += '<ellipse cx="46" cy="54" rx="21" ry="16" transform="rotate(-12 46 54)" fill="'+o.body+'"'+st+'/>';
+  s += '<path d="M'+(o.bellyFrom||30)+' 60 Q46 72 64 58 Q54 68 36 64 Z" fill="'+(o.belly||o.body)+'" stroke="'+INK+'" stroke-width="1"/>';
+  if(o.bellyPatch) s += o.bellyPatch;
+  s += '<path d="M36 46 Q46 40 58 48 Q54 62 40 64 Q32 58 36 46 Z" fill="'+(o.wing||o.body)+'"'+st+'/>';
+  if(o.wingBars) s += '<path d="M41 50 L52 52 M40 56 L51 58" stroke="'+o.wingBars+'" stroke-width="1.8" stroke-linecap="round"/>';
+  if(o.wingMarks) s += o.wingMarks;
+  s += '<circle cx="64" cy="36" r="12" fill="'+(o.head||o.body)+'"'+st+'/>';
+  if(o.cap) s += '<path d="M53 33 Q56 22 66 24 Q74 25 76 33 Q66 29 53 33 Z" fill="'+o.cap+'" stroke="'+INK+'" stroke-width="1"/>';
+  if(o.face) s += o.face;
+  if(o.crest) s += '<path d="M58 26 Q56 12 66 8 Q64 18 70 24 Z" fill="'+(o.crestCol||o.head||o.body)+'"'+st+'/>';
+  const bill = o.bill||"#3b2a1a";
+  if(o.billShape==="cone") s += '<path d="M74 33 L86 37 L74 41 Z" fill="'+bill+'"'+st+'/>';
+  else if(o.billShape==="chisel") s += '<path d="M74 33 L90 36 L74 40 Z" fill="'+bill+'"'+st+'/>';
+  else if(o.billShape==="needle") s += '<path d="M74 35 L96 33 L74 38 Z" fill="'+bill+'" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/>';
+  else s += '<path d="M74 34 L85 37 L74 40 Z" fill="'+bill+'"'+st+'/>';
+  s += eye(o.eyeX||67, o.eyeY||34, o.eyeS||1);
+  if(o.legs!==false) s += legs([[42,68,41,86],[52,68,53,86]]);
+  return s;
+}
+function duck(o){
+  const st = ' stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"';
+  let s = '<path d="M22 60 L8 50 L14 62 Z" fill="'+(o.tail||o.body)+'"'+st+'/>';
+  s += '<ellipse cx="44" cy="62" rx="27" ry="13" fill="'+o.body+'"'+st+'/>';
+  s += '<path d="M24 66 Q44 76 66 66 Q44 72 24 66 Z" fill="'+(o.belly||o.body)+'"/>';
+  s += '<path d="M30 58 Q44 50 60 58 Q50 68 34 66 Z" fill="'+(o.wing||o.body)+'"'+st+'/>';
+  if(o.wingPatch) s += o.wingPatch;
+  s += '<path d="M60 56 Q58 40 66 34 L74 36 Q70 46 72 56 Z" fill="'+(o.neck||o.body)+'"'+st+'/>';
+  s += '<circle cx="72" cy="32" r="10" fill="'+(o.head||o.body)+'"'+st+'/>';
+  if(o.crest) s += o.crest;
+  if(o.headMarks) s += o.headMarks;
+  s += '<path d="M81 31 L94 34 L81 37 Z" fill="'+(o.bill||"#3a3a3a")+'"'+st+'/>';
+  if(o.billBand) s += '<path d="M86 31.8 L88.5 32.2 L88.5 36 L86 36.4 Z" fill="'+o.billBand+'"/>';
+  s += eye(75,30);
+  return s;
+}
+
+const BIRD_ART = {
+ rufous: () => '<path d="M30 44 Q6 30 4 22 Q14 30 22 34 Q10 22 12 14 Q20 28 30 36 Z" fill="#c9b79a" opacity=".75"/><path d="M34 56 L12 78 L20 80 L40 64 Z" fill="#b5501c" stroke="'+INK+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M36 58 L20 76" stroke="#f1dcc0" stroke-width="1.4"/>'
+   + '<ellipse cx="46" cy="50" rx="18" ry="12" transform="rotate(-20 46 50)" fill="#b8531d" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M36 54 Q46 64 58 50 Q48 60 36 54 Z" fill="#f1e2c8"/>'
+   + '<path d="M40 44 Q50 38 58 44 Q52 52 42 52 Z" fill="#3f6b3a" stroke="'+INK+'" stroke-width="1.2"/>'
+   + '<circle cx="62" cy="38" r="9" fill="#b8531d" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M56 40 Q62 34 68 40 Q66 48 60 48 Q55 46 56 40 Z" fill="#e0432a" stroke="#8e1717" stroke-width=".8"/><path d="M60 38 l2 3 M63 38 l1 3 M58 41 l2 2" stroke="#ff9a4a" stroke-width=".8"/>'
+   + '<path d="M70 37 L96 34 L70 40 Z" fill="#1d140c"/>' + eye(64,36,.9)
+   + '<path d="M70 70 q6 -4 4 -10 q6 2 4 8" fill="#d8456a" stroke="'+INK+'" stroke-width="1"/><path d="M72 70 v10" stroke="#4f6b3a" stroke-width="1.5"/>',
+ eagle: () => perch(88,10,90) + '<path d="M22 40 L6 52 L10 60 L28 54 Z M24 50 L8 66 L16 70 L30 60 Z" fill="#f4efe2" stroke="'+INK+'" stroke-width="1.4" stroke-linejoin="round"/>'
+   + '<ellipse cx="46" cy="54" rx="24" ry="18" transform="rotate(-20 46 54)" fill="#3a2618" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M32 46 Q44 40 56 48 Q50 64 36 64 Q28 56 32 46 Z" fill="#4a3120" stroke="'+INK+'" stroke-width="1.2"/><path d="M36 50 L50 52 M35 56 L48 58" stroke="#6b4a2c" stroke-width="1.2"/>'
+   + '<circle cx="64" cy="32" r="13" fill="#f6f1e4" stroke="'+INK+'" stroke-width="1.5"/><path d="M54 24 Q64 18 74 24" stroke="#d8d0be" stroke-width="1.2" fill="none"/>'
+   + '<path d="M74 28 Q86 28 84 36 Q80 40 74 38 Z" fill="#e8b42a" stroke="'+INK+'" stroke-width="1.3" stroke-linejoin="round"/><path d="M82 35 Q84 38 80 39" stroke="'+INK+'" stroke-width="1" fill="none"/>'
+   + eye(66,31,1.1) + '<path d="M60 24 L70 24" stroke="#3b2a1a" stroke-width="1.4" stroke-linecap="round"/>'
+   + legs([[42,70,40,86],[52,70,53,86]],"#d9a52a"),
+ varied: () => perch(86) + songbird({body:"#4d5d70", tail:"#3f4c5c", belly:"#e08a2e", wing:"#3f4c5c", head:"#46566a", wingBars:"#e08a2e", bill:"#d9a23a"})
+   + '<path d="M56 36 Q62 30 76 36 Q68 38 60 40 Z" fill="#e08a2e"/><path d="M36 58 Q40 66 50 66 Q44 60 36 58" fill="#e08a2e"/><path d="M40 62 Q52 66 62 56" stroke="#2b3542" stroke-width="3" fill="none"/>',
+ wren: () => perch(86) + '<path d="M34 52 L22 30 L28 30 L40 50 Z" fill="#6b4326" stroke="'+INK+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M25 36 l8 2 M24 42 l9 2" stroke="#3b2412" stroke-width="1"/>'
+   + songbird({body:"#6e4628", tail:"#6e4628", belly:"#a47a4e", wing:"#5a371d", head:"#6e4628", legs:false}).replace(/<path d="M30 52 L8[^Z]*Z"[^>]*>/,'')
+   + '<path d="M58 32 Q64 28 72 31" stroke="#c9a77a" stroke-width="1.4" fill="none"/><path d="M38 58 l3 1 M42 62 l3 1 M46 64 l3 0" stroke="#3b2412" stroke-width=".9"/>'
+   + legs([[44,68,43,86],[52,68,53,86]]),
+ crane: () => '<path d="M8 90 Q30 86 52 90 T94 90" stroke="#6f8a55" stroke-width="2" fill="none"/>'
+   + legs([[46,66,44,92],[54,66,58,92]],"#2a2a2a")
+   + '<path d="M24 48 Q30 40 40 44 L30 56 Z" fill="#7d8288" stroke="'+INK+'" stroke-width="1.3"/>'
+   + '<ellipse cx="46" cy="54" rx="24" ry="14" fill="#9aa0a6" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M30 50 Q44 44 60 50" stroke="#7b8188" stroke-width="1.4" fill="none"/>'
+   + '<path d="M62 48 Q66 30 60 20 Q64 14 70 18 Q74 30 70 48 Z" fill="#9aa0a6" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'
+   + '<path d="M66 30 Q68 22 66 18" stroke="#f1efe8" stroke-width="2.2" fill="none"/>'
+   + '<ellipse cx="66" cy="16" rx="8" ry="6" fill="#9aa0a6" stroke="'+INK+'" stroke-width="1.4"/><path d="M60 11 Q66 8 72 11 Q66 12 60 11 Z" fill="#b8322a"/>'
+   + '<path d="M73 15 L90 18 L73 19 Z" fill="#4a4338" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/>' + eye(68,15,.9),
+ murrelet: () => water(82) + '<ellipse cx="46" cy="64" rx="28" ry="12" fill="#6b5a48" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M22 66 Q46 78 70 66 Q46 74 22 66 Z" fill="#e9e2d0"/>'
+   + '<path d="M28 60 Q46 52 64 60 Q50 68 32 66 Z" fill="#5a4a3a" stroke="'+INK+'" stroke-width="1.1"/><path d="M34 60 l3 2 M40 58 l3 2 M46 58 l3 2 M52 59 l3 2" stroke="#b59a74" stroke-width="1.2"/>'
+   + '<path d="M64 60 Q64 46 72 44 Q80 46 78 58 Z" fill="#6b5a48" stroke="'+INK+'" stroke-width="1.4"/>'
+   + '<circle cx="73" cy="42" r="8" fill="#6e5d4a" stroke="'+INK+'" stroke-width="1.4"/>'
+   + '<path d="M80 41 L90 43 L80 45 Z" fill="#1d140c" stroke="'+INK+'" stroke-width=".8"/>' + eye(75,41,.9)
+   + '<path d="M20 62 L10 58 L18 66 Z" fill="#5a4a3a" stroke="'+INK+'" stroke-width="1.2"/>',
+ heron: () => water(90) + legs([[46,66,44,92],[54,64,56,92]],"#8a7a4a")
+   + '<path d="M22 50 L10 44 L24 58 Z" fill="#5f7486" stroke="'+INK+'" stroke-width="1.2"/>'
+   + '<ellipse cx="44" cy="54" rx="25" ry="14" transform="rotate(-6 44 54)" fill="#6f8597" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M28 48 Q42 42 58 48" stroke="#8fa3b3" stroke-width="1.4" fill="none"/>'
+   + '<path d="M60 50 Q58 40 68 36 Q62 32 70 26 Q72 20 66 16" stroke="'+INK+'" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M60 50 Q58 40 68 36 Q62 32 70 26 Q72 20 66 16" stroke="#d9dde0" stroke-width="5" fill="none" stroke-linecap="round"/>'
+   + '<path d="M62 48 l-3 6 M64 44 l-4 5" stroke="#f1f1ee" stroke-width="1.2"/>'
+   + '<ellipse cx="68" cy="15" rx="8" ry="5.5" fill="#e8eaec" stroke="'+INK+'" stroke-width="1.4"/><path d="M64 11 L52 6 L62 14 Z" fill="#1d2730"/><path d="M62 12 L52 5" stroke="#1d2730" stroke-width="2"/>'
+   + '<path d="M74 14 L94 17 L74 18 Z" fill="#e0b53a" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/><path d="M62 12 Q66 10 72 12" stroke="#1d2730" stroke-width="1.6" fill="none"/>' + eye(70,13,.9),
+ jay: () => perch(86) + songbird({body:"#2f5aa8", tail:"#24478a", belly:"#7f9fd0", wing:"#24478a", head:"#2a2a30", bill:"#1d140c", crest:true, crestCol:"#23232a"})
+   + '<path d="M28 50 L14 44 M28 55 L12 52" stroke="#9dbbe6" stroke-width="1"/>'
+   + '<path d="M40 50 L54 52 M39 56 L52 58" stroke="#0f1c33" stroke-width="1.2"/><path d="M58 38 Q62 36 66 38" stroke="#7f9fd0" stroke-width="1.6" fill="none"/>',
+ raven: () => perch(86) + songbird({body:"#1f1f24", tail:"#1a1a1f", belly:"#26262c", wing:"#17171b", head:"#1f1f24", bill:"#141414", billShape:"cone"})
+   + '<path d="M56 44 l-2 6 M60 45 l-1 6 M64 44 l0 6" stroke="#3a3a44" stroke-width="1.4"/><path d="M40 48 Q48 44 56 48" stroke="#454552" stroke-width="1.4" fill="none"/>',
+ chickadee: () => perch(86) + songbird({body:"#8a8178", tail:"#6e665e", belly:"#e6dccb", wing:"#6b635b", head:"#2a2118", bill:"#1d140c"})
+   + '<path d="M30 40 Q46 50 62 66 Q46 70 30 62 Z" fill="#8e4b2a" opacity=".9"/>'
+   + '<path d="M56 30 Q60 26 70 28 Q76 32 74 40 Q66 44 58 40 Q54 36 56 30 Z" fill="#f4efe4"/><path d="M54 26 Q64 20 75 27 Q66 26 54 30 Z" fill="#221a12"/>' + eye(67,34)
+   + '<path d="M60 42 Q66 48 72 42 Q66 45 60 42 Z" fill="#221a12"/>',
+ scoter: () => water(80) + duck({body:"#1c1c20", tail:"#17171b", belly:"#26262c", wing:"#151518", neck:"#1c1c20", head:"#1c1c20", bill:"#e07a1f"})
+   + '<path d="M70 24 Q74 21 78 24 L77 27 Q74 25 71 27 Z" fill="#f4efe4"/><path d="M80 33 Q86 30 90 33 L88 36 L82 36 Z" fill="#f4efe4"/><path d="M81 30 Q83 27 86 30 L85 36 L81 36 Z" fill="#1c1c20"/>',
+ harlequin: () => rock() + duck({body:"#3d5578", tail:"#2e4262", belly:"#3a4f70", wing:"#334868", neck:"#3d5578", head:"#3a5276", bill:"#6e7a86"})
+   + '<path d="M70 23 Q73 20 76 24 L75 30 Q72 30 70 28 Z" fill="#f4efe4"/><path d="M72 20 Q74 18 76 21 L76 30 Q74 30 73 28 Z" fill="#b5501c"/>'
+   + '<path d="M66 36 Q64 44 68 52" stroke="#f4efe4" stroke-width="2.4" fill="none"/><path d="M70 38 Q70 46 72 52" stroke="#b5501c" stroke-width="1.6" fill="none"/>'
+   + '<path d="M60 56 Q62 62 60 68" stroke="#f4efe4" stroke-width="2" fill="none"/><path d="M36 58 Q44 54 54 58" stroke="#f4efe4" stroke-width="1.4" fill="none"/>'
+   + '<path d="M22 60 L10 52 L16 62 Z" fill="#b5501c" opacity=".7"/>',
+ siskin: () => perch(86) + songbird({body:"#b9b35a", tail:"#4a4426", belly:"#e6e0a8", wing:"#4e4a2a", head:"#a8a44e", bill:"#6b5a3a", billShape:"cone", wingBars:"#e2cf4a"})
+   + '<path d="M36 58 l2 4 M40 62 l2 4 M46 64 l1 4 M30 54 l2 4" stroke="#4a4426" stroke-width=".9"/><path d="M12 46 L10 50" stroke="#e2cf4a" stroke-width="2"/>'
+   + '<path d="M58 28 Q64 22 72 26 Q68 28 60 30 Z" fill="#3a3420"/>',
+ dipper: () => rock() + '<path d="M32 56 L18 50 L20 60 L34 64 Z" fill="#4a4f55" stroke="'+INK+'" stroke-width="1.3" stroke-linejoin="round"/>'
+   + '<ellipse cx="48" cy="56" rx="20" ry="16" fill="#5a6066" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<circle cx="64" cy="40" r="11" fill="#5e5147" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M40 48 Q46 44 56 48 Q50 62 42 62 Z" fill="#4d535a" stroke="'+INK+'" stroke-width="1.1"/>'
+   + '<path d="M74 38 L84 40 L74 42 Z" fill="#2a2520" stroke="'+INK+'" stroke-width=".8"/>' + eye(66,38)
+   + '<path d="M67 36.5 Q69 35 71 36.5" stroke="#f4efe4" stroke-width="1.2" fill="none"/>'
+   + legs([[44,70,42,86],[54,70,56,86]],"#8a7a5a"),
+ kingfisher: () => '<path d="M70 60 L96 56" stroke="#5a3a20" stroke-width="3.4" stroke-linecap="round"/><path d="M30 56 L8 70 L14 74 L34 64 Z" fill="#4d6f8c" stroke="'+INK+'" stroke-width="1.4" stroke-linejoin="round"/>'
+   + '<ellipse cx="46" cy="54" rx="20" ry="15" transform="rotate(-10 46 54)" fill="#4f7392" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M32 60 Q46 72 62 58 Q50 68 36 64 Z" fill="#f2ecdf"/>'
+   + '<path d="M36 64 Q48 70 60 62 Q48 68 36 64" stroke="#a4522a" stroke-width="3" fill="none"/>'
+   + '<path d="M54 30 Q56 14 68 12 Q64 20 72 24 Z" fill="#3f607e" stroke="'+INK+'" stroke-width="1.3" stroke-linejoin="round"/>'
+   + '<circle cx="64" cy="34" r="12" fill="#4f7392" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M54 40 Q62 46 74 40 Q64 44 54 40 Z" fill="#f2ecdf"/><path d="M54 30 Q58 28 62 30" stroke="#f2ecdf" stroke-width="2" fill="none"/>'
+   + '<path d="M74 32 L96 36 L74 39 Z" fill="#1d1d22" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/>' + eye(67,32)
+   + legs([[44,68,44,74],[52,68,52,74]]),
+ hermit: () => perch(86) + songbird({body:"#7a5a3c", tail:"#a4502a", belly:"#efe6d2", wing:"#6b4c30", head:"#7a5a3c"})
+   + '<path d="M36 58 l2 2 M41 62 l2 2 M46 63 l2 2 M38 54 l2 2 M44 57 l2 2 M50 60 l2 2" stroke="#4a3220" stroke-width="1.6" stroke-linecap="round"/>'
+   + '<circle cx="67" cy="34" r="3.4" fill="none" stroke="#efe6d2" stroke-width="1.2"/>' + eye(67,34),
+ junco: () => '<path d="M8 90 Q30 86 52 90 T94 90" stroke="#8a7656" stroke-width="2" fill="none"/>' + songbird({body:"#7a4a2c", tail:"#3a3330", belly:"#f4efe6", wing:"#6b3f25", head:"#3a3330", bill:"#e8b8b0", billShape:"cone", tailEdge:"#f4efe6"})
+   + '<path d="M54 44 Q60 48 66 46 Q60 52 52 50 Z" fill="#3a3330"/><path d="M30 52 L12 44" stroke="#f4efe6" stroke-width="1.6"/>',
+ kinglet: () => perch(86) + songbird({body:"#8a9456", tail:"#6e783f", belly:"#d8d4b0", wing:"#5e6836", head:"#8a9456", bill:"#1d140c", wingBars:"#e8e2c8"})
+   + '<path d="M60 26 Q66 22 72 26 L70 28 Q66 26 62 28 Z" fill="#e6c93a" stroke="#1d140c" stroke-width=".8"/><path d="M64 26 L68 26" stroke="#e07a1f" stroke-width="1.4"/>'
+   + '<path d="M60 32 L72 32" stroke="#f4efe4" stroke-width="1.4"/>' + '<path d="M42 50 L40 58 M48 50 L47 58" stroke="#2e3318" stroke-width="1"/>',
+ merganser: () => water(80) + duck({body:"#f2eee4", tail:"#2a2a2e", belly:"#f6d9d0", wing:"#f2eee4", neck:"#f2eee4", head:"#1f4a34", bill:"#b8322a"})
+   + '<path d="M62 22 Q70 16 80 22 Q76 22 72 24 Z" fill="#1a3d2b"/>'
+   + '<path d="M32 56 Q46 50 58 56 Q46 62 32 56 Z" fill="#1f1f24"/><path d="M36 58 L52 58" stroke="#f2eee4" stroke-width="1.4"/>'
+   + '<path d="M92 34 Q94 36 91 37" stroke="#7a1d1d" stroke-width="1.2" fill="none"/>',
+ robin: () => '<path d="M8 90 Q30 86 52 90 T94 90" stroke="#6f8a55" stroke-width="2" fill="none"/>' + songbird({body:"#5a514a", tail:"#3a3330", belly:"#c8552a", wing:"#4a423c", head:"#2e2824", bill:"#e2b93a"})
+   + '<path d="M58 44 Q62 46 66 44" stroke="#f4efe4" stroke-width="1.2" fill="none"/><path d="M62 28 L70 29" stroke="#f4efe4" stroke-width="1"/>',
+ sparrow: () => perch(86) + songbird({body:"#8a6a4a", tail:"#6e5238", belly:"#e4dccb", wing:"#6e4f34", head:"#8a6a4a", bill:"#6b5a48", billShape:"cone"})
+   + '<path d="M56 30 Q62 26 72 29" stroke="#b9a58a" stroke-width="1.6" fill="none"/><path d="M58 40 Q64 44 72 40" stroke="#5a3e28" stroke-width="1.3" fill="none"/><path d="M62 26 Q66 24 72 26" stroke="#7a4a2c" stroke-width="1.6" fill="none"/>'
+   + '<path d="M38 56 l2 3 M42 60 l2 3 M47 62 l2 3 M36 52 l2 3 M44 55 l2 3 M50 58 l2 3" stroke="#5a3e28" stroke-width="1.2" stroke-linecap="round"/><path d="M46 62 a2 2 0 1 0 .1 0" fill="#4a3220"/>'
+   + '<path d="M38 48 L54 50 M37 54 L52 56" stroke="#c9b08a" stroke-width="1"/>',
+ oyc: () => rock() + legs([[44,68,42,88],[54,68,56,88]],"#d8a8a0")
+   + '<path d="M30 54 L10 50 L14 58 L32 62 Z" fill="#17171b" stroke="'+INK+'" stroke-width="1.3" stroke-linejoin="round"/>'
+   + '<ellipse cx="46" cy="56" rx="22" ry="15" fill="#1c1c20" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M32 52 Q46 46 60 52 Q48 62 34 60 Z" fill="#141417" stroke="'+INK+'" stroke-width="1"/>'
+   + '<circle cx="64" cy="38" r="11" fill="#1c1c20" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M73 35 L96 38 L73 42 Z" fill="#e0602a" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/>'
+   + '<circle cx="67" cy="36" r="3.4" fill="#e8c43a"/><circle cx="67.3" cy="36" r="1.6" fill="#1d140c"/>'
+   + '<path d="M64 40 Q68 42 71 40" stroke="#e0602a" stroke-width="1" fill="none"/>',
+ guillemot: () => rock() + '<path d="M28 58 L12 60 L16 66 L30 66 Z" fill="#141417" stroke="'+INK+'" stroke-width="1.2"/>'
+   + '<ellipse cx="44" cy="60" rx="24" ry="14" transform="rotate(-14 44 60)" fill="#1a1a1e" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<ellipse cx="44" cy="58" rx="9" ry="6" transform="rotate(-20 44 58)" fill="#f2eee4"/><path d="M40 58 L48 57" stroke="#1a1a1e" stroke-width="1.2"/>'
+   + '<path d="M58 54 Q58 40 66 36 L74 38 Q70 46 72 54 Z" fill="#1a1a1e" stroke="'+INK+'" stroke-width="1.4"/>'
+   + '<circle cx="71" cy="34" r="9" fill="#1c1c20" stroke="'+INK+'" stroke-width="1.4"/>'
+   + '<path d="M79 33 L92 35 L79 37 Z" fill="#1d140c" stroke="'+INK+'" stroke-width=".8"/>' + eye(73,32,.9)
+   + legs([[40,72,38,84],[50,72,52,84]],"#d8402a"),
+ loon: () => water(80) + '<path d="M20 64 L8 60 L12 68 Z" fill="#1c1c20" stroke="'+INK+'" stroke-width="1.2"/>'
+   + '<ellipse cx="44" cy="64" rx="28" ry="12" fill="#1e1e22" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M22 68 Q44 78 68 68 Q44 74 22 68 Z" fill="#f2eee4"/>'
+   + '<path d="M28 60 l2 2 M34 58 l2 2 M40 58 l2 2 M46 58 l2 2 M52 59 l2 2 M30 64 l2 1.6 M36 63 l2 1.6 M42 63 l2 1.6 M48 63 l2 1.6" stroke="#f2eee4" stroke-width="1.3" stroke-linecap="round"/>'
+   + '<path d="M62 60 Q60 46 68 38 L76 40 Q72 48 74 60 Z" fill="#1c1c20" stroke="'+INK+'" stroke-width="1.4"/>'
+   + '<path d="M64 50 l2 6 M67 48 l2 6 M70 47 l2 6" stroke="#f2eee4" stroke-width="1.3"/>'
+   + '<path d="M66 40 Q64 30 72 28 Q82 28 80 38 Q76 44 68 42 Z" fill="#1b1b1f" stroke="'+INK+'" stroke-width="1.4"/>'
+   + '<path d="M80 35 L96 37 L80 39 Z" fill="#1d1d22" stroke="'+INK+'" stroke-width=".8" stroke-linejoin="round"/>'
+   + '<circle cx="74" cy="34" r="2" fill="#b8322a"/><circle cx="74.5" cy="33.5" r=".6" fill="#fff"/>',
+ sapsucker: () => '<path d="M74 6 L88 6 L88 96 L74 96 Z" fill="#d8d2c4" stroke="'+INK+'" stroke-width="1.4"/><path d="M78 10 L78 92 M84 14 L84 90" stroke="#8a8478" stroke-width=".9"/><g fill="#3b2a1a">'
+   + [22,27,32,50,55,60,78,83].map(y=>'<circle cx="78" cy="'+y+'" r="1.3"/><circle cx="84" cy="'+(y+1)+'" r="1.3"/>').join("")+'</g>'
+   + '<path d="M34 70 L24 94 L36 92 L42 72 Z" fill="#1d1d22" stroke="'+INK+'" stroke-width="1.3" stroke-linejoin="round"/>'
+   + '<ellipse cx="48" cy="60" rx="15" ry="22" transform="rotate(14 48 60)" fill="#1f1f24" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M40 52 Q44 76 56 78 Q48 82 38 72 Z" fill="#e6d27a"/>'
+   + '<path d="M36 44 Q30 60 36 76 Q42 64 44 48 Z" fill="#f2eee4" stroke="'+INK+'" stroke-width="1.1"/>'
+   + '<path d="M52 44 l4 1 M50 50 l5 1 M48 56 l5 1 M46 62 l5 1" stroke="#f2eee4" stroke-width="1.2"/>'
+   + '<circle cx="56" cy="32" r="11" fill="#b8322a" stroke="'+INK+'" stroke-width="1.5"/>'
+   + '<path d="M48 36 Q52 42 60 40" stroke="#f2eee4" stroke-width="1.4" fill="none"/>'
+   + '<path d="M66 30 L82 33 L66 36 Z" fill="#3a3a3a" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/>' + eye(59,30)
+   + legs([[56,78,72,80],[52,82,72,86]],"#4a4a4a")
+};
+
+function badgeDefs(uid){
+  return '<defs><radialGradient id="bg'+uid+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#d6bf92"/></radialGradient>'
+   + '<clipPath id="bc'+uid+'"><circle cx="50" cy="50" r="41"/></clipPath>'
+   + '<filter id="bn'+uid+'"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .16 0"/></filter></defs>';
+}
+let _bid = 0;
+function badgeFrame(inner, tint){
+  const uid = "u"+(++_bid);
+  return '<svg class="sbadge" viewBox="0 0 100 100" aria-hidden="true">'+badgeDefs(uid)
+   + '<circle cx="50" cy="50" r="49" fill="#3b2a1a"/><circle cx="50" cy="50" r="45.5" fill="url(#bg'+uid+')" stroke="#3b2a1a" stroke-width="1.2"/>'
+   + '<g clip-path="url(#bc'+uid+')">'+(tint||'')+'<rect width="100" height="100" filter="url(#bn'+uid+')"/>'+inner+'</g>'
+   + '<circle cx="50" cy="50" r="41.5" fill="none" stroke="#6b4e2e" stroke-width=".9" stroke-dasharray="1 3" stroke-linecap="round"/></svg>';
+}
+const birdBadge = id => badgeFrame((BIRD_ART[id]||BIRD_ART.robin)(), '<circle cx="50" cy="50" r="41" fill="#e7eef0" opacity=".25"/>');
+
 const LOG_KEY = APP_CONFIG.storageKey + "-sightings";
 const FILTERS = [
  {id:"all", label:"All birds", ic:"binos"},
  {id:"spring", label:"Spring Migration", ic:"spring"},
  {id:"summer", label:"Summer Breeder", ic:"summer"},
  {id:"fall", label:"Fall Migration", ic:"fall"},
- {id:"winter", label:"Winter Resident", ic:"winter"},
- {id:"now", label:"Here this month", ic:"season"}
+ {id:"winter", label:"Winter Resident", ic:"winter"}
 ];
+const HABITATS = [
+ {id:"all", label:"All habitats", ic:"binos"},
+ {id:"shore", label:"Shore & salt water", ic:"habitat"},
+ {id:"forest", label:"Rainforest", ic:"leaf"},
+ {id:"fresh", label:"Streams & creeks", ic:"habitat"},
+ {id:"wetland", label:"Estuaries & wetlands", ic:"nest"},
+ {id:"town", label:"Town, yards & feeders", ic:"feather"}
+];
+const NOWF = [{id:"now", label:"Here in "+MONTHS[CUR]+" (right now)", ic:"season"}];
 const TAGLABEL = {resident:"Year-round", spring:"Spring migration", summer:"Summer breeder", fall:"Fall migration", winter:"Winter resident"};
-let filter = "all", query = "";
+let filter = "all", query = "", fmode = "season", hab = "all";
 let calMonth = CUR;
 const getLog = ()=>store(LOG_KEY, []);
 const seenIds = ()=>new Set(getLog().map(e=>e.bird));
 
 function matches(b){
-  if(filter==="now" && b.m[CUR]===0) return false;
-  if(filter!=="all" && filter!=="now" && !b.t.includes(filter)) return false;
+  if(fmode==="now" && b.m[CUR]===0) return false;
+  if(fmode==="season" && filter!=="all" && !b.t.includes(filter)) return false;
+  if(fmode==="habitat" && hab!=="all" && b.hg!==hab) return false;
   if(query){ const q=query.toLowerCase(); if(!(b.n+" "+b.s+" "+b.hab).toLowerCase().includes(q)) return false; }
   return true;
 }
 function renderGuide(){
   const seen = seenIds();
   const list = BIRDS.filter(matches);
-  $("#filters").innerHTML = FILTERS.map(f=>'<button class="chp'+(filter===f.id?" on":"")+(f.id==="now"?" now":"")+'" data-f="'+f.id+'" aria-pressed="'+(filter===f.id)+'">'+icon(f.ic)+esc(f.label)+'</button>').join("");
-  $$("#filters .chp").forEach(b=>b.onclick=()=>{filter=b.dataset.f; renderGuide();});
-  const fl = FILTERS.find(f=>f.id===filter);
-  $("#guideCount").textContent = list.length+" of "+BIRDS.length+" birds" + (filter==="now"?" · "+MONTHS[CUR]:"");
+  $$("#modes .mode").forEach(b=>{ const on=b.dataset.mode===fmode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.onclick=()=>{ fmode=b.dataset.mode; renderGuide(); }; });
+  const chips = fmode==="habitat" ? HABITATS : fmode==="now" ? NOWF : FILTERS;
+  const active = fmode==="habitat" ? hab : fmode==="now" ? "now" : filter;
+  $("#filters").innerHTML = chips.map(f=>'<button class="chp'+(active===f.id?" on":"")+(f.id==="now"?" now":"")+'" data-f="'+f.id+'" aria-pressed="'+(active===f.id)+'">'+icon(f.ic)+esc(f.label)+'</button>').join("");
+  $$("#filters .chp").forEach(b=>b.onclick=()=>{ if(fmode==="habitat") hab=b.dataset.f; else if(fmode==="season") filter=b.dataset.f; renderGuide(); });
+  const hl = HABITATS.find(f=>f.id===hab);
+  $("#guideCount").textContent = list.length+" of "+BIRDS.length+" birds" + (fmode==="now"?" · "+MONTHS[CUR]:"") + (fmode==="habitat" && hab!=="all"?" · "+hl.label:"");
   $("#grid").innerHTML = list.length ? list.map(b=>{
     const mig = b.t.includes("spring")||b.t.includes("fall");
     const rib = b.t.includes("resident") ? '<span class="ribbon">Resident</span>' : '<span class="ribbon mig">Migrant</span>';
-    return '<button class="tile" data-id="'+b.id+'" aria-label="'+esc(b.n)+'">'+rib+'<div class="phw"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'" loading="lazy">'+(seen.has(b.id)?'<span class="stamp" title="In your sighting journal">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(b.n)+'</div><div class="sci">'+esc(b.s)+'</div>'+miniHTML(b.m)+'</button>';
+    return '<button class="tile" data-id="'+b.id+'" aria-label="'+esc(b.n)+'">'+rib+'<div class="phw"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'" loading="lazy">'+(seen.has(b.id)?'<span class="stamp" title="In your sighting journal">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(b.n)+'</div><div class="sci">'+esc(b.s)+'</div>'+(b.cue?'<div class="tilecue">♪ '+esc(b.cue)+'</div>':'')+miniHTML(b.m)+birdBadge(b.id)+'</button>';
   }).join("") : '<p class="empty">No birds match that search.</p>';
   $$("#grid .tile").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
   $("#lifecount").textContent = seen.size+" / "+BIRDS.length+" logged";
@@ -426,14 +669,15 @@ function openBird(id){
   const logs = getLog().filter(e=>e.bird===id);
   const badges = b.t.map(t=>'<span class="badge'+(t==="spring"||t==="fall"?" blue":t==="winter"?" mute":"")+'">'+icon(t==="resident"?"nest":t)+esc(TAGLABEL[t])+'</span>').join("");
   openSheet('<div class="hero"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'"></div>'+
-   '<h2>'+esc(b.n)+'</h2><div class="sci">'+esc(b.s)+'</div><div class="badges"><span class="badge rust">'+esc(b.st)+'</span>'+badges+'</div>'+
+   '<div class="shead">'+birdBadge(b.id)+'<div><h2>'+esc(b.n)+'</h2><div class="sci">'+esc(b.s)+'</div></div></div><div class="badges"><span class="badge rust">'+esc(b.st)+'</span>'+badges+'</div>'+
    '<div class="credit">Photo: '+esc(CREDITS[b.id]||"")+'</div>'+
    '<div class="sec"><h4>'+icon("migration")+'Ketchikan year · 12-month timeline</h4>'+timelineHTML(b.m)+'<div class="legend"><span><i style="background:var(--pine)"></i>Peak / common</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Present, fewer</span><span><i></i>Usually absent</span><span>▲ '+MONTHS[CUR]+' (now)</span></div></div>'+
    '<div class="sec"><h4>'+icon("eye")+'Field ID</h4><p>'+esc(b.fid)+'</p></div>'+
    '<div class="sec"><h4>'+icon("habitat")+'Habitat</h4><p>'+esc(b.hab)+'</p></div>'+
+   '<div class="sec"><h4>'+icon("call")+'Voice / call cue</h4><p class="cue">“'+esc(b.cue||"")+'”<small>'+esc(b.cueNote||"")+'</small></p></div>'+
    '<div class="sec"><h4>'+icon("call")+'Call & song</h4><p>'+esc(b.call)+'</p></div>'+
    '<div class="sec"><h4>'+icon("feather")+'Field tip</h4><p>'+esc(b.tip)+'</p></div>'+
-   '<div class="sec"><h4>'+icon("pin")+'Where to look around Ketchikan</h4><p>'+b.spots.map(esc).join(" · ")+'</p></div>'+
+   '<div class="sec"><h4>'+icon("pin")+'Best Ketchikan viewing spots</h4><div class="spots">'+(b.view||b.spots).map(x=>'<span>'+icon("pin")+esc(x)+'</span>').join("")+'</div>'+(b.view?'<p class="note" style="margin-top:5px">Also: '+b.spots.map(esc).join(" · ")+'</p>':'')+'</div>'+
    (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your sightings ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.count?' · '+e.count+' seen':'')+'</p>').join("")+'</div>':'')+
    '<div class="brow"><button class="btn" id="logThis">Log a sighting</button><button class="btn alt" id="closeThis">Close</button></div>');
   $("#logThis").onclick=()=>{ closeSheet(); showView("journal"); $("#f-bird").value=id; $("#f-bird").focus(); };
