@@ -283,6 +283,31 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 .metapill .mn{color:var(--rust);font-style:italic}
 .metapill .mb{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
 .entry .mg2{display:block;font-size:12.5px;color:var(--pine)}
+
+/* ===== v0.6: playable bird-call examples ===== */
+.callbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.3px solid var(--ink2);border-radius:14px;background:var(--paper2);color:var(--ink);font:15px/1 var(--fhead);padding:6px 11px 7px;box-shadow:1px 1px 0 rgba(54,38,26,.16);cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap}
+.callbtn .ci{display:inline-block;font-size:11px;line-height:1;color:var(--rust)}
+.callbtn.playing{background:color-mix(in srgb,var(--rust) 14%,var(--paper2));border-color:var(--rust)}
+.callbtn.playing .ci{color:var(--rust)}
+.callbtn .eq{display:none;align-items:flex-end;gap:2px;height:12px}
+.callbtn.playing .eq{display:inline-flex}
+.callbtn .eq i{display:block;width:2.5px;height:100%;background:var(--rust);border-radius:1px;transform-origin:bottom;animation:eqb .8s ease-in-out infinite}
+.callbtn .eq i:nth-child(2){animation-delay:.18s}.callbtn .eq i:nth-child(3){animation-delay:.36s}.callbtn .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.callbtn .cprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--line) 35%,transparent);opacity:0}
+.callbtn.playing .cprog,.callbtn.paused .cprog{opacity:1}
+.callbtn .cprog b{display:block;height:100%;width:0;background:var(--rust)}
+.callbtn.pill{font-size:12.5px;padding:3px 8px 4px;border-radius:10px;margin:3px 0 1px 2px}
+.callbtn.mini{font-size:13px;padding:4px 8px 5px;flex:0 0 auto;align-self:center}
+.callbtn.big{font-size:17px;padding:9px 16px 10px;border-radius:18px}
+.calls .cmwrap{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.calls .cmwrap .cm{flex:1;min-width:0}
+.calls .cmwrap .callbtn.mini{align-self:flex-end;margin:-1px 2px 2px 0}
+.callrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:7px}
+.callcredit{display:block;font:italic 11.5px/1.3 var(--fbody);color:var(--mute);margin-top:5px}
+.callcredit a{color:var(--mute)}
+.sec.callsec{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.callbtn .eq i{animation:none;transform:scaleY(.7)}}
 </style>
 </head>
 <body>
@@ -465,7 +490,7 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
   <div class="jpage">
     <h2>About <span data-app-name>BirdDex</span></h2>
     <p><b data-app-name>BirdDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Bird Watching &amp; Migration field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the wild plant &amp; berry guide.</p>
-    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.5)</h4><ul><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos and videos are read like ShroomDex — the capture date, season and GPS come from the file itself (EXIF / video metadata), shown on Identify, used in the Claude prompt, and auto-pinned on the Sightings Map. Your phone’s current location is never substituted.</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.6)</h4><ul><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li><b>New in v0.6:</b> tap ▶ Hear Call to play a real recorded call example for every bird — on Voice / Call matches in Identify, in Claude results, and on each Dex card and bird page</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos and videos are read like ShroomDex — the capture date, season and GPS come from the file itself (EXIF / video metadata), shown on Identify, used in the Claude prompt, and auto-pinned on the Sightings Map. Your phone’s current location is never substituted.</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-wing"/></svg>Coming later</h4><ul><li>Migration alerts before spring and fall peaks</li><li>Links from the book’s seasonal Field Notes pages via QR codes</li></ul></div>
     <div class="sec warn"><h4><svg><use href="#i-safety"/></svg>Respect wildlife</h4><p>Watch from a distance, keep dogs leashed near nesting birds and tide flats, and never disturb nests.</p></div>
     <p class="note">Timelines are typical patterns for the Ketchikan area and shift a little from year to year.</p>
@@ -487,7 +512,7 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.5", storageKey: "birddex" };
+const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.6", storageKey: "birddex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "merganser": "Bengt Nyman from Vaxholm, Sweden, CC BY 2.0, via Wikimedia Commons", "robin": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "sparrow": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "oyc": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons", "loon": "John Picken from Chicago, USA, CC BY 2.0, via Wikimedia Commons", "sapsucker": "Kevin Cole from Pacific Coast, USA, CC BY 2.0, via Wikimedia Commons"};
 
 const BIRDS = [
@@ -516,6 +541,217 @@ const BIRDS = [
  {id:"loon", n:"Common Loon", s:"Gavia immer", m:[3,3,3,3,2,1,1,1,2,3,3,3], t:["winter","spring","fall"], st:"Winter resident & migrant, mostly on salt water", hab:"Protected saltwater bays and channels in winter; lakes in summer elsewhere.", fid:"Large diving bird that rides low in the water. Breeding plumage has a black head, checkered black-and-white back, and striped neck band; winter birds are gray-brown above and white below with a stout gray bill.", call:"The haunting, yodeling wail and tremolo laugh, heard mostly on breeding lakes.", tip:"Loons dive for long stretches; wait and watch where they resurface.", spots:["Tongass Narrows","Clover Passage","Ward Cove & Ward Creek estuary","Mountain Point"]},
  {id:"sapsucker", n:"Red-breasted Sapsucker", s:"Sphyrapicus ruber", m:[2,2,3,3,3,3,3,3,2,2,2,2], t:["resident","spring","summer"], st:"Year-round, more vocal in spring", hab:"Conifer and mixed forest, alder edges, and hemlock trunks.", fid:"Woodpecker with a bright red head, throat, and breast, black-and-white patterned back and wings, a white wing stripe, and a yellowish belly.", call:"Nasal, cat-like “meeah” calls and an irregular drumming pattern.", tip:"Look for neat rows of small sap wells drilled around trunks.", spots:["Ward Lake","Perseverance Trail","Deer Mountain","Carlanna Lake trail"]}
 ];
+
+/* ===================== v0.6: playable real bird-call examples =====================
+   One shared <audio> element. Playback starts inside the tap handler so iPhone Safari allows it. */
+const BIRD_AUDIO_CREDITS = {
+ "rufous": {
+  "src": "audio/rufous.mp3",
+  "credit": "Mara Christensen · iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/382203585"
+ },
+ "eagle": {
+  "src": "audio/eagle.mp3",
+  "credit": "NPS & MSU Acoustic Atlas/Jennifer Jerrett · Wikimedia Commons · Yellowstone sound library - Bald Eagle - 002.mp3",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Bald_Eagle_-_002.mp3"
+ },
+ "varied": {
+  "src": "audio/varied.mp3",
+  "credit": "Sean Vanderluit · iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/268423265"
+ },
+ "wren": {
+  "src": "audio/wren.mp3",
+  "credit": "Alejandro Erickson · Wikimedia Commons · Troglodytes pacificus - Pacific Wren XC120847.ogg",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Troglodytes_pacificus_-_Pacific_Wren_XC120847.ogg"
+ },
+ "crane": {
+  "src": "audio/crane.mp3",
+  "credit": "Jonathon Jongsma · Wikimedia Commons · Grus canadensis - Sandhill Crane XC111491.mp3",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grus_canadensis_-_Sandhill_Crane_XC111491.mp3"
+ },
+ "murrelet": {
+  "src": "audio/murrelet.mp3",
+  "credit": "Simone Littledale · iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/381250372"
+ },
+ "heron": {
+  "src": "audio/heron.mp3",
+  "credit": "Unknown author · Wikimedia Commons · Great Blue Heron.ogg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Blue_Heron.ogg"
+ },
+ "jay": {
+  "src": "audio/jay.mp3",
+  "credit": "Jonathon Jongsma · Wikimedia Commons · Cyanocitta stelleri - Steller's Jay XC110261.mp3",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cyanocitta_stelleri_-_Steller%27s_Jay_XC110261.mp3"
+ },
+ "raven": {
+  "src": "audio/raven.mp3",
+  "credit": "G. McGrane · Wikimedia Commons · Common Raven.ogg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_Raven.ogg"
+ },
+ "chickadee": {
+  "src": "audio/chickadee.mp3",
+  "credit": "Jonathon Jongsma · Wikimedia Commons · Poecile rufescens - Chestnut-backed Chickadee XC109655.mp3",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Poecile_rufescens_-_Chestnut-backed_Chickadee_XC109655.mp3"
+ },
+ "scoter": {
+  "src": "audio/scoter.mp3",
+  "credit": "Denise Wight · iNaturalist (recording of a Surf Scoter taking flight: wing whistle and foot-patter)",
+  "license": "CC BY-NC 4.0",
+  "page": "https://www.inaturalist.org/observations/37325891"
+ },
+ "harlequin": {
+  "src": "audio/harlequin.mp3",
+  "credit": "Sachi Snively · iNaturalist",
+  "license": "CC BY-NC 4.0",
+  "page": "https://www.inaturalist.org/observations/106213725"
+ },
+ "siskin": {
+  "src": "audio/siskin.mp3",
+  "credit": "Jonathon Jongsma · Wikimedia Commons · Spinus pinus - Pine Siskin XC70423.ogg",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinus_pinus_-_Pine_Siskin_XC70423.ogg"
+ },
+ "dipper": {
+  "src": "audio/dipper.mp3",
+  "credit": "iNaturalist contributor · iNaturalist",
+  "license": "CC0 (public domain dedication)",
+  "page": "https://www.inaturalist.org/observations/108631787"
+ },
+ "kingfisher": {
+  "src": "audio/kingfisher.mp3",
+  "credit": "Unknown author · Wikimedia Commons · Megaceryle alcyon.ogg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Megaceryle_alcyon.ogg"
+ },
+ "hermit": {
+  "src": "audio/hermit.mp3",
+  "credit": "National Park Service · Wikimedia Commons · Hermit Thrush Yosemite National Park.ogg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hermit_Thrush_Yosemite_National_Park.ogg"
+ },
+ "junco": {
+  "src": "audio/junco.mp3",
+  "credit": "G. McGrane · Wikimedia Commons · Dark-eyed Junco.ogg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dark-eyed_Junco.ogg"
+ },
+ "kinglet": {
+  "src": "audio/kinglet.mp3",
+  "credit": "Jonathon Jongsma · Wikimedia Commons · Regulus satrapa - Golden-crowned Kinglet XC93427.mp3",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Regulus_satrapa_-_Golden-crowned_Kinglet_XC93427.mp3"
+ },
+ "merganser": {
+  "src": "audio/merganser.mp3",
+  "credit": "Pascal Christe · Wikimedia Commons · Mergus merganser - Common Merganser XC513502.mp3",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mergus_merganser_-_Common_Merganser_XC513502.mp3"
+ },
+ "robin": {
+  "src": "audio/robin.mp3",
+  "credit": "Jonathon Jongsma · Wikimedia Commons · Turdus migratorius - American Robin XC107523.mp3",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Turdus_migratorius_-_American_Robin_XC107523.mp3"
+ },
+ "sparrow": {
+  "src": "audio/sparrow.mp3",
+  "credit": "Ryan Hodnett · Wikimedia Commons · Song Sparrow (Melospiza melodia) - Guelph-Eramosa, Ontario 2020-05-20.mp3",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Song_Sparrow_(Melospiza_melodia)_-_Guelph-Eramosa,_Ontario_2020-05-20.mp3"
+ },
+ "oyc": {
+  "src": "audio/oyc.mp3",
+  "credit": "iNaturalist contributor · iNaturalist",
+  "license": "CC0 (public domain dedication)",
+  "page": "https://www.inaturalist.org/observations/262237386"
+ },
+ "loon": {
+  "src": "audio/loon.mp3",
+  "credit": "Darwin Long, Peter Otto · Wikimedia Commons · Common loon yodels.ogg",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_loon_yodels.ogg"
+ },
+ "sapsucker": {
+  "src": "audio/sapsucker.mp3",
+  "credit": "Dan MacNeal · iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/125616240"
+ }
+};
+
+const CALLP = { el:null, id:null, playing:false };
+function callAudio(){
+  if(!CALLP.el){
+    const a=document.createElement("audio"); a.id="birdCallPlayer"; a.preload="none"; a.setAttribute("playsinline",""); a.hidden=true;
+    document.body.appendChild(a); CALLP.el=a;
+    a.addEventListener("timeupdate", updateCallUI);
+    a.addEventListener("ended", ()=>{ CALLP.playing=false; try{a.currentTime=0;}catch(e){} updateCallUI(); });
+    a.addEventListener("pause", ()=>{ if(!a.ended){ CALLP.playing=false; updateCallUI(); } });
+    a.addEventListener("play", ()=>{ CALLP.playing=true; updateCallUI(); });
+    a.addEventListener("error", ()=>{ CALLP.playing=false; updateCallUI(); });
+  }
+  return CALLP.el;
+}
+function stopCall(){ const a=callAudio(); if(!a.paused) a.pause(); CALLP.playing=false; updateCallUI(); }
+function toggleCall(id){
+  const c=BIRD_AUDIO_CREDITS[id]; if(!c) return;
+  const a=callAudio();
+  if(CALLP.id===id && !a.paused){ a.pause(); CALLP.playing=false; updateCallUI(); return; }
+  if(CALLP.id!==id){
+    if(!a.paused) a.pause();
+    CALLP.id=id; a.src=c.src;
+    try{ a.currentTime=0; }catch(e){}
+  } else if(a.ended){ try{ a.currentTime=0; }catch(e){} }
+  const p=a.play();           // called synchronously from the tap
+  CALLP.playing=true; updateCallUI();
+  if(p && p.catch) p.catch(()=>{ CALLP.playing=false; updateCallUI(); });
+}
+function callBtnHTML(id, label, cls){
+  if(!BIRD_AUDIO_CREDITS[id]) return "";
+  const b=BIRDS.find(x=>x.id===id);
+  return '<button type="button" class="callbtn'+(cls?" "+cls:"")+'" data-call="'+id+'" data-label="'+esc(label)+'" aria-label="'+esc(label+" for "+(b?b.n:"this bird"))+'"><span class="ci" aria-hidden="true">▶</span><span class="ct">'+esc(label)+'</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cprog" aria-hidden="true"><b></b></span></button>';
+}
+function callCreditHTML(id){
+  const c=BIRD_AUDIO_CREDITS[id]; if(!c) return "";
+  return '<small class="callcredit">Recording: <a href="'+esc(c.page)+'" target="_blank" rel="noopener">'+esc(c.credit)+'</a> · '+esc(c.license)+' · trimmed for BirdDex</small>';
+}
+function updateCallUI(){
+  const a=CALLP.el; if(!a) return;
+  const playing = CALLP.playing && !a.paused;
+  const frac = a.duration && isFinite(a.duration) ? Math.min(1, a.currentTime/a.duration) : 0;
+  $$("[data-call]").forEach(btn=>{
+    const on = btn.dataset.call===CALLP.id;
+    const isPlaying = on && playing;
+    btn.classList.toggle("playing", isPlaying);
+    btn.classList.toggle("paused", on && !playing && frac>0);
+    const lab=btn.dataset.label||"Hear Call";
+    const t=$(".ct",btn); if(t) t.textContent = isPlaying ? "■ Playing…" : lab;
+    const ci=$(".ci",btn); if(ci) ci.textContent = isPlaying ? "" : "▶";
+    if(isPlaying) ci && (ci.style.display="none"); else if(ci) ci.style.display="";
+    btn.setAttribute("aria-pressed", isPlaying);
+    const bar=$(".cprog b",btn); if(bar) bar.style.width = (on ? frac*100 : 0)+"%";
+  });
+  $$("[data-callsec]").forEach(s=>s.classList.toggle("playing", s.dataset.callsec===CALLP.id && playing));
+}
+document.addEventListener("click", e=>{
+  const btn=e.target.closest("[data-call]");
+  if(btn){ e.preventDefault(); e.stopPropagation(); toggleCall(btn.dataset.call); return; }
+  const sec=e.target.closest("[data-callsec]");
+  if(sec && !e.target.closest("a")){ toggleCall(sec.dataset.callsec); }
+}, true);
+
 /* v0.3 extras: voice / call cue, habitat group, best Ketchikan viewing spots */
 const BIRD_EXTRA = {"rufous": {"cue": "CHIPPITY-chippity buzz; wings hum like a tiny motor", "cueNote": "Buzzing wing hum, chasing chips", "hg": "forest", "view": ["Ward Lake", "Totem Bight State Historical Park", "Home yard / feeders"]}, "eagle": {"cue": "kee-kee-kee KLEE-kee", "cueNote": "High, squeaky chirps, not a roar", "hg": "shore", "view": ["Ketchikan Creek & Creek Street", "Herring Cove", "Thomas Basin harbor", "Ward Cove & Ward Creek estuary"]}, "varied": {"cue": "one long, eerie whistled note", "cueNote": "A single drawn-out whistle from deep forest", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Deer Mountain", "Carlanna Lake trail"]}, "wren": {"cue": "a long, bubbling, tumbling song", "cueNote": "Endless bubbling cascade from the forest floor", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Carlanna Lake trail"]}, "crane": {"cue": "gar-OOO-oo, rolling bugle", "cueNote": "Rolling bugle from flocks overhead", "hg": "wetland", "view": ["Ward Cove & Ward Creek estuary", "Clover Passage"]}, "murrelet": {"cue": "keer, keer — high calls over the water", "cueNote": "Soft, high “keer” calls at dawn", "hg": "shore", "view": ["Tongass Narrows", "Clover Passage", "Mountain Point"]}, "heron": {"cue": "FRAHNK! — deep, harsh croak", "cueNote": "Deep croak when flushed", "hg": "shore", "view": ["Ward Cove & Ward Creek estuary", "Herring Cove", "Thomas Basin harbor", "Saxman Totem Park"]}, "jay": {"cue": "SHACK-shack-shack!", "cueNote": "Harsh scolding shack", "hg": "forest", "view": ["Ward Lake", "Totem Bight State Historical Park", "Home yard / feeders"]}, "raven": {"cue": "CRONK, cronk — deep and hollow", "cueNote": "Deep hollow cronk, plus clicks and knocks", "hg": "town", "view": ["Downtown & Creek Street", "Thomas Basin harbor", "Deer Mountain"]}, "chickadee": {"cue": "chick-a-dee-dee-dee", "cueNote": "Buzzy dee-dee-dee notes", "hg": "forest", "view": ["Ward Lake", "Settlers Cove State Recreation Site", "Home yard / feeders"]}, "scoter": {"cue": "mostly quiet; wings whistle in flight", "cueNote": "Whistling wings over the water", "hg": "shore", "view": ["Tongass Narrows", "Clover Passage", "Mountain Point"]}, "harlequin": {"cue": "high squeaks — the “sea mouse”", "cueNote": "Squeaky sea-mouse notes", "hg": "shore", "view": ["Herring Cove", "Mountain Point", "Settlers Cove State Recreation Site"]}, "siskin": {"cue": "zzzzzz-REEEET, rising buzzy zip", "cueNote": "Rising buzzy zip", "hg": "forest", "view": ["Home yard / feeders", "Ward Lake", "Totem Bight State Historical Park"]}, "dipper": {"cue": "a loud, ringing song over rushing water", "cueNote": "Loud song that carries over the creek", "hg": "fresh", "view": ["Ketchikan Creek & Creek Street", "Herring Cove", "Ward Lake"]}, "kingfisher": {"cue": "a dry, loud rattle", "cueNote": "Rattling call along the shore", "hg": "fresh", "view": ["Ketchikan Creek & Creek Street", "Ward Lake", "Herring Cove"]}, "hermit": {"cue": "ohhh… holy-holy… clear flute phrases", "cueNote": "Flute-like phrases at dawn and dusk", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Deer Mountain"]}, "junco": {"cue": "a musical trill on one pitch; sharp ticks", "cueNote": "One-pitch trill, like a sewing machine", "hg": "town", "view": ["Home yard / feeders", "Ward Lake", "Saxman Totem Park"]}, "kinglet": {"cue": "see-see-see, very high and thin", "cueNote": "Tiny high see-see-see", "hg": "forest", "view": ["Ward Lake", "Carlanna Lake trail", "Settlers Cove State Recreation Site"]}, "merganser": {"cue": "low croak (females); twang (males)", "cueNote": "Mostly quiet; harsh croak when flushed", "hg": "shore", "view": ["Ketchikan Creek & Creek Street", "Thomas Basin harbor", "Ward Cove & Ward Creek estuary"]}, "robin": {"cue": "cheer-up, cheerio, cheerily", "cueNote": "Cheerful caroling at dawn", "hg": "town", "view": ["Home yard / feeders", "Totem Bight State Historical Park", "Saxman Totem Park"]}, "sparrow": {"cue": "maids-maids-maids, put on the TEA-kettle-ettle", "cueNote": "Clear notes then a buzzy trill", "hg": "shore", "view": ["Herring Cove", "Mountain Point", "Settlers Cove State Recreation Site"]}, "oyc": {"cue": "WHEEP! wheep-wheep-wheep!", "cueNote": "Piercing whistle from the rocks", "hg": "shore", "view": ["Mountain Point", "Settlers Cove State Recreation Site", "Clover Passage"]}, "guillemot": {"cue": "eeeeee — thin, high whistle", "cueNote": "Thin high whistle near docks", "hg": "shore", "view": ["Thomas Basin harbor", "Tongass Narrows", "Clover Passage"]}, "loon": {"cue": "whooo-EEE-ooo, a haunting wail", "cueNote": "Haunting wail, mostly on breeding lakes", "hg": "shore", "view": ["Tongass Narrows", "Clover Passage", "Ward Cove & Ward Creek estuary"]}, "sapsucker": {"cue": "meeah — nasal, cat-like; uneven drumming", "cueNote": "Nasal mew and irregular drumming", "hg": "forest", "view": ["Ward Lake", "Perseverance Trail", "Deer Mountain"]}};
 BIRDS.forEach(b=>Object.assign(b, BIRD_EXTRA[b.id]||{}));
@@ -555,6 +791,7 @@ function miniHTML(m){ return '<div class="mini" aria-hidden="true">'+m.map((v,i)
 
 let view = "guide";
 function showView(v){
+  if(v!==view) stopCall();
   view = v;
   $$(".tab").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view===v)));
   $$(".view").forEach(s=>s.hidden = s.id!=="v-"+v);
@@ -565,7 +802,7 @@ function openSheet(html){
   const ov=$("#ovl"); ov.innerHTML='<div class="sheet" role="dialog" aria-modal="true"><button class="close" aria-label="Close">×</button>'+html+'</div>';
   ov.hidden=false; document.body.style.overflow="hidden"; $(".close",ov).onclick=closeSheet; $(".sheet",ov).scrollTop=0;
 }
-function closeSheet(){ $("#ovl").hidden=true; $("#ovl").innerHTML=""; document.body.style.overflow=""; }
+function closeSheet(){ stopCall(); $("#ovl").hidden=true; $("#ovl").innerHTML=""; document.body.style.overflow=""; }
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#ovl").hidden) closeSheet(); });
 
 function initCommon(){
@@ -821,7 +1058,7 @@ function renderGuide(){
   $("#grid").innerHTML = list.length ? list.map(b=>{
     const mig = b.t.includes("spring")||b.t.includes("fall");
     const rib = b.t.includes("resident") ? '<span class="ribbon">Resident</span>' : '<span class="ribbon mig">Migrant</span>';
-    return '<button class="tile" data-id="'+b.id+'" aria-label="'+esc(b.n)+'">'+rib+'<div class="phw"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'" loading="lazy">'+(seen.has(b.id)?'<span class="stamp" title="In your sighting journal">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(b.n)+'</div><div class="sci">'+esc(b.s)+'</div>'+(b.cue?'<div class="tilecue">♪ '+esc(b.cue)+'</div>':'')+miniHTML(b.m)+birdBadge(b.id)+'</button>';
+    return '<button class="tile" data-id="'+b.id+'" aria-label="'+esc(b.n)+'">'+rib+'<div class="phw"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'" loading="lazy">'+(seen.has(b.id)?'<span class="stamp" title="In your sighting journal">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(b.n)+'</div><div class="sci">'+esc(b.s)+'</div><span class="callbtn pill" role="button" tabindex="0" data-call="'+b.id+'" data-label="Call" aria-label="Hear '+esc(b.n)+' call"><span class="ci" aria-hidden="true">▶</span><span class="ct">Call</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cprog" aria-hidden="true"><b></b></span></span>'+(b.cue?'<div class="tilecue">♪ '+esc(b.cue)+'</div>':'')+miniHTML(b.m)+birdBadge(b.id)+'</button>';
   }).join("") : '<p class="empty">No birds match that search.</p>';
   $$("#grid .tile").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
   $("#lifecount").textContent = seen.size+" / "+BIRDS.length+" logged";
@@ -836,8 +1073,7 @@ function openBird(id){
    '<div class="sec"><h4>'+icon("migration")+'Ketchikan year · 12-month timeline</h4>'+timelineHTML(b.m)+'<div class="legend"><span><i style="background:var(--pine)"></i>Peak / common</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Present, fewer</span><span><i></i>Usually absent</span><span>▲ '+MONTHS[CUR]+' (now)</span></div></div>'+
    '<div class="sec"><h4>'+icon("eye")+'Field ID</h4><p>'+esc(b.fid)+'</p></div>'+
    '<div class="sec"><h4>'+icon("habitat")+'Habitat</h4><p>'+esc(b.hab)+'</p></div>'+
-   '<div class="sec"><h4>'+icon("call")+'Voice / call cue</h4><p class="cue">“'+esc(b.cue||"")+'”<small>'+esc(b.cueNote||"")+'</small></p></div>'+
-   '<div class="sec"><h4>'+icon("call")+'Call & song</h4><p>'+esc(b.call)+'</p></div>'+
+   '<div class="sec callsec" data-callsec="'+b.id+'" title="Tap to hear this bird’s call"><h4>'+icon("call")+'Voice &amp; Call</h4>'+(b.cue?'<p class="cue">“'+esc(b.cue)+'”<small>'+esc(b.cueNote||"")+'</small></p>':'')+'<p>'+esc(b.call)+'</p><div class="callrow">'+callBtnHTML(b.id,"Hear Call Example","big")+'</div>'+callCreditHTML(b.id)+'</div>'+
    '<div class="sec"><h4>'+icon("feather")+'Field tip</h4><p>'+esc(b.tip)+'</p></div>'+
    '<div class="sec"><h4>'+icon("pin")+'Best Ketchikan viewing spots</h4><div class="spots">'+(b.view||b.spots).map(x=>'<span>'+icon("pin")+esc(x)+'</span>').join("")+'</div>'+(b.view?'<p class="note" style="margin-top:5px">Also: '+b.spots.map(esc).join(" · ")+'</p>':'')+'</div>'+
    (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your sightings ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.count?' · '+e.count+' seen':'')+'</p>').join("")+'</div>':'')+
@@ -1310,8 +1546,8 @@ function renderAcoustic(target){
   el.innerHTML = '<div class="specwrap"><img src="'+a.specURL+'" alt="Spectrogram of the bird call (frequency over time)"></div>'
    + '<div class="acou"><div><small>Dominant band</small><b>'+(a.bandLo/1000).toFixed(1)+'–'+(a.bandHi/1000).toFixed(1)+' kHz</b></div><div><small>Longest call</small><b>'+a.callDur.toFixed(2)+' s</b></div><div><small>Cadence</small><b>'+a.onsets+' notes · '+a.rate.toFixed(1)+'/s</b></div><div><small>Pitch contour</small><b>'+shapeTxt+'</b></div></div>'
    + '<h4 style="margin-top:8px">'+icon("call")+' Offline Acoustic Call Helper · closest call matches</h4>'
-   + '<div class="calls">'+ID.matches.map(m=>{ const b=BIRDS.find(x=>x.id===m.id); return '<button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(b.n)+'</b><br><small style="font-style:italic;color:var(--ink2)">'+esc(m.desc)+(m.present?' · here in '+MONTHS[CUR]:' · not usual in '+MONTHS[CUR])+'</small><span class="bar" style="display:block;margin-top:3px"><i style="width:'+m.pct+'%"></i></span></span><span class="pc">'+m.pct+'%</span></button>'; }).join("")+'</div>'
-   + '<p class="note">Local matching by pitch, length, rhythm and season. It works offline and is a guide, not a certainty.</p>';
+   + '<div class="calls">'+ID.matches.map(m=>{ const b=BIRDS.find(x=>x.id===m.id); return '<div class="cmwrap"><button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(b.n)+'</b><br><small style="font-style:italic;color:var(--ink2)">'+esc(m.desc)+(m.present?' · here in '+MONTHS[CUR]:' · not usual in '+MONTHS[CUR])+'</small><span class="bar" style="display:block;margin-top:3px"><i style="width:'+m.pct+'%"></i></span></span><span class="pc">'+m.pct+'%</span></button>'+callBtnHTML(m.id,"Hear Call","mini")+'</div>'; }).join("")+'</div>'
+   + '<p class="note">Tap ▶ Hear Call to listen to a real recording of that bird and compare it with what you heard. Local matching by pitch, length, rhythm and season. It works offline and is a guide, not a certainty.</p>';
   $$(".cm", el).forEach(b=>b.onclick=()=>openBird(b.dataset.id));
 }
 function updateIdButtons(){
@@ -1443,9 +1679,9 @@ function renderResult(){
    + '<div class="top">'+birdBadge(b.id)+(thumb?'<img class="rp" src="'+thumb+'" alt="Your '+r.kind+'">':'')+'<div><h2 style="font-size:24px">'+esc(b.n)+'</h2><div class="sci" style="font-style:italic">'+esc(b.s)+'</div>'+(top.pct!=null?'<span class="conf'+(top.pct<50?' low':'')+'">'+top.pct+'% confidence</span>':'')+'</div></div>'
    + (top.why?'<p>'+esc(top.why)+'</p>':'')
    + (r.note?'<p>'+esc(r.note)+'</p>':'')
-   + (r.acoustic?'<div class="sec"><h4>'+icon("call")+'Acoustic match notes</h4><p>'+esc(r.acoustic)+'</p></div>':'')
+   + '<div class="sec callsec" data-callsec="'+b.id+'"><h4>'+icon("call")+'Voice / Call</h4>'+(r.acoustic?'<p>'+esc(r.acoustic)+'</p>':'<p>'+esc(b.call)+'</p>')+'<div class="callrow">'+callBtnHTML(b.id,"Hear "+b.n+" Call","big")+'</div>'+callCreditHTML(b.id)+'</div>'
    + (r.look?'<div class="sec"><h4>'+icon("eye")+'Lookalike notes</h4><p>'+esc(r.look)+'</p></div>':'')
-   + (r.matches.length>1?'<div class="sec alt"><h4>Other possibilities</h4><div class="calls">'+r.matches.slice(1).map(m=>{ const x=BIRDS.find(y=>y.id===m.id); return '<button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(x.n)+'</b>'+(m.why?'<br><small>'+esc(m.why)+'</small>':'')+'</span>'+(m.pct!=null?'<span class="pc">'+m.pct+'%</span>':'')+'</button>'; }).join("")+'</div></div>':'')
+   + (r.matches.length>1?'<div class="sec alt"><h4>Other possibilities</h4><div class="calls">'+r.matches.slice(1).map(m=>{ const x=BIRDS.find(y=>y.id===m.id); return '<div class="cmwrap"><button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(x.n)+'</b>'+(m.why?'<br><small>'+esc(m.why)+'</small>':'')+'</span>'+(m.pct!=null?'<span class="pc">'+m.pct+'%</span>':'')+'</button>'+callBtnHTML(m.id,"Hear Call","mini")+'</div>'; }).join("")+'</div></div>':'')
    + '<div class="brow"><button class="btn" id="saveSight">📍 Save to Sightings Map</button><button class="btn alt" id="openTop">Open in Dex</button></div>'
    + '<p class="note">AI suggestions can be wrong. Compare with the Dex entry before adding it to your life list.</p></div>';
   $("#saveSight").onclick=()=>startSightingFromIdentify(top.id, thumb);
@@ -1674,6 +1910,9 @@ document.addEventListener("DOMContentLoaded", ()=>{
   showView("guide");
 });
 
+</script>
+<script>
+document.addEventListener("keydown", e=>{ const p=e.target.closest && e.target.closest('span[data-call]'); if(p && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.stopPropagation(); toggleCall(p.dataset.call); } }, true);
 </script>
 </body>
 </html>
