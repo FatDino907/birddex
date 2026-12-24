@@ -201,6 +201,76 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 .mode.on{background:var(--rust);border-color:var(--ink);color:#fbf1dc}
 .tilecue{padding-right:46px}
 .stamp{left:8px;right:auto;bottom:auto;top:8px}
+
+/* ===== v0.4: no-crop framing pass ===== */
+.plate img{height:auto!important;aspect-ratio:1100/618;object-fit:contain!important;background:#cdbfa0}
+.tile .phw img{aspect-ratio:13/10;object-fit:contain!important;background:linear-gradient(160deg,var(--paper2),#e3d2ab)}
+.sheet .hero img{aspect-ratio:13/10;max-height:none!important;object-fit:contain!important;background:linear-gradient(160deg,var(--paper2),#e3d2ab)}
+.look img,.entry img{object-fit:contain!important;background:var(--paper2)}
+svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
+.sbadge .art{transform-box:view-box;transform-origin:50px 50px}
+.tile .sbadge{position:static;display:block;width:46px;height:46px;margin:-4px 2px 0 auto}
+.tilecue{padding-right:2px}
+.stamp{left:8px;top:8px}
+
+/* ===== v0.4 Dex sub-views ===== */
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:1.2px solid var(--ink2);border-radius:3px;background:var(--paper2);color:var(--ink);font:16px var(--fhead);padding:6px 10px;box-shadow:1px 1px 0 rgba(54,38,26,.14);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button svg{width:17px;height:17px}
+.seg button.on{background:var(--pine);color:#f6edd8;border-color:var(--ink)}
+
+/* ===== v0.4 Identify ===== */
+.idmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}
+.idmodes button{border:1.4px solid var(--ink2);border-radius:3px;background:var(--paper2);padding:8px 4px;font:15px/1.15 var(--fhead);display:flex;flex-direction:column;align-items:center;gap:4px}
+.idmodes button svg{width:22px;height:22px}
+.idmodes button.on{background:var(--rust);color:#fbf1dc;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.slot{position:relative;border:1.5px dashed var(--ink2);border-radius:3px;background:var(--paper2);aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px;font:italic 13px/1.2 var(--fbody);color:var(--ink2);overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e9dcc0}
+.slot svg{width:26px;height:26px;color:var(--rust)}
+.slot .x{position:absolute;top:3px;right:3px;z-index:2;width:24px;height:24px;border-radius:50%;border:1.2px solid var(--ink);background:var(--panel);color:var(--ink);font-size:16px;line-height:1;display:grid;place-items:center}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.frames figure{margin:0;border:1px solid var(--ink2);background:#e9dcc0;border-radius:2px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.frames figcaption{font:11px var(--fbody);text-align:center;color:var(--ink2);padding:1px 0}
+.specwrap{margin:8px 0;border:1.5px solid var(--ink2);border-radius:3px;background:#1d140c;padding:4px}
+.specwrap img,.specwrap canvas{display:block;width:100%;height:auto;object-fit:contain}
+.acou{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0}
+.acou div{border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:4px 8px}
+.acou small{display:block;font:italic 12px var(--fbody);color:var(--ink2)}
+.acou b{font:16px var(--fhead);font-weight:400}
+.calls{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.calls .cm{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:5px 8px;text-align:left;width:100%}
+.calls .cm .sbadge{width:40px;height:40px;flex:0 0 auto}
+.calls .cm .bar{flex:1;height:7px;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.calls .cm .bar i{display:block;height:100%;background:var(--pine)}
+.calls .cm .pc{font:15px var(--fhead);min-width:38px;text-align:right}
+.result .top{display:flex;gap:12px;align-items:center;margin:4px 0 6px}
+.result .top .sbadge{width:70px;height:70px;flex:0 0 auto}
+.result .top img.rp{width:84px;height:70px;object-fit:contain;background:#e9dcc0;border:1px solid var(--ink2);border-radius:2px}
+.conf{display:inline-block;border-radius:3px;padding:0 7px;border:1.3px solid var(--pine);color:var(--pine);font:700 12px/1.6 var(--fbody)}
+.conf.low{border-color:var(--ochre);color:var(--ochre)}
+.alt .cm{opacity:.95}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--rust);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rec{color:var(--deadly,#9b2c2c)}
+.status{font:italic 14px var(--fbody);color:var(--ink2);margin:6px 0}
+
+/* ===== v0.4 Map ===== */
+#sightmap{height:380px;border:1.5px solid var(--ink2);border-radius:3px;background:#dfe6d2;position:relative;z-index:1}
+.leaflet-tile-pane{filter:sepia(.3) saturate(.85) contrast(.96)}
+.leaflet-container{font-family:var(--fbody)}
+.leaflet-control-attribution{background:rgba(246,237,216,.85)!important;color:#4d3a26!important;font:10px var(--fbody)!important}
+.bp svg{overflow:visible;filter:drop-shadow(0 2px 2px rgba(20,12,6,.45))}
+.bp img{display:block;width:30px;height:30px;border-radius:50%;object-fit:contain;background:#f3e7c8}
+.mapfb{padding:14px;font:italic 14.5px var(--fbody);color:var(--ink2)}
+.mapbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.mapbar select,.mapbar input{flex:1 1 120px;min-width:0}
+.pininfo{font:italic 13.5px var(--fbody);color:var(--rust);margin:4px 0}
+.placing #sightmap{outline:3px dashed var(--rust);outline-offset:2px}
+@media (min-width:900px){ #sightmap{height:520px} .acou{grid-template-columns:repeat(4,1fr)} }
+
+.jpage h4 svg,#videoAudio h4 svg,#soundAudio h4 svg{width:18px;height:18px;vertical-align:-3px;margin-right:5px}
 </style>
 </head>
 <body>
@@ -228,6 +298,11 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 <symbol id="i-summer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-fall" viewBox="0 0 24 24"><path d="M12 21v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 17c-5 0-7.5-3-7-7l2 .8C7 8.5 8 6.5 9.5 5.5l.8 1.5c.5-1.5 1-2.5 1.7-3.5.7 1 1.2 2 1.7 3.5l.8-1.5C16 6.5 17 8.5 17 10.8l2-.8c.5 4-2 7-7 7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 <symbol id="i-winter" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2M6.8 9l-2.7-.3M6.8 9l.3-2.7M17.2 15l2.7.3M17.2 15l-.3 2.7M6.8 15l-2.7.3M6.8 15l.3 2.7M17.2 9l2.7-.3M17.2 9l-.3-2.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h3.2l1.6-2.5h7.4L17.3 8h3.2v11H3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6l5.5-2.2 6 2.2 5.5-2.2v14l-5.5 2.2-6-2.2L3.5 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 3.8v14M15 6v14" stroke="currentColor" stroke-width="1.3"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
@@ -255,7 +330,9 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
   <div class="hr"><button class="iconbtn" id="theme" aria-label="Switch light or dark journal"><svg><use href="#i-moon"/></svg></button><span class="lifecount" id="lifecount"></span></div>
 </header>
 <main>
-<section class="view" id="v-guide" aria-label="Field guide">
+<section class="view" id="v-guide" aria-label="Bird Dex">
+  <div class="seg" id="dexSeg" role="group" aria-label="Dex view"><button class="on" data-sub="guide" aria-pressed="true"><svg><use href="#i-binos"/></svg>Field Guide</button><button data-sub="cal" aria-pressed="false"><svg><use href="#i-migration"/></svg>Migration Calendar</button></div>
+  <div id="dexGuide">
   <div class="plate"><img src="img/birdbanner.webp" alt="Watercolor of a misty Southeast Alaska shoreline with an eagle, hummingbird, thrush and heron"><div class="cap"><b>Ketchikan Bird Guide</b><span>24 Southeast Alaska birds · residents &amp; migrants through the year</span></div></div>
   <input class="search" id="q" type="search" placeholder="Search birds, habitat…" aria-label="Search birds">
   <div class="modes" id="modes" role="group" aria-label="Filter by"><span class="ml">Filter by</span><button class="mode on" data-mode="season" aria-pressed="true">Season</button><button class="mode" data-mode="habitat" aria-pressed="false">Habitat</button><button class="mode" data-mode="now" aria-pressed="false">Right now</button></div>
@@ -263,9 +340,8 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
   <div class="fam"><h2>Field Guide</h2><span id="guideCount"></span></div>
   <div class="grid" id="grid"></div>
   <p class="foot">Bars under each bird show its 12-month Ketchikan timeline (January → December). A ✓ stamp means you have logged it.</p>
-</section>
-
-<section class="view" id="v-calendar" aria-label="Migration calendar" hidden>
+  </div>
+<div id="dexCal" aria-label="Migration calendar" hidden>
   <div class="fam"><h2>Ketchikan Migration Calendar</h2><span>tap a month</span></div>
   <div class="monthbar" id="monthbar"></div>
   <div class="jpage"><h2 id="calTitle"></h2><p class="note" id="calCount" style="text-align:center"></p><div class="chips" id="calNow" style="flex-wrap:wrap;justify-content:center"></div></div>
@@ -273,18 +349,72 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
     <div class="legend"><span><i style="background:var(--pine)"></i>Peak / common</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Present, fewer</span><span><i></i>Usually absent</span></div>
   </div>
   <div class="sec"><h4><svg><use href="#i-migration"/></svg>Migration notes</h4><p>Spring migration builds from April into May, when Rufous Hummingbirds, Sandhill Cranes and Hermit Thrushes arrive. Fall movement peaks in September and October. Winter brings sea ducks like Surf Scoters and Harlequin Ducks to the channels, and eagles gather along salmon streams.</p></div>
+</div>
 </section>
 
-<section class="view" id="v-journal" aria-label="Sighting journal" hidden>
+
+
+<section class="view" id="v-identify" aria-label="Identify" hidden>
+  <div class="fam"><h2>Identify a Bird</h2><span>photo · video · call</span></div>
+  <div class="idmodes" id="idmodes" role="group" aria-label="Identify mode">
+    <button class="on" data-m="photo" aria-pressed="true"><svg><use href="#i-camera"/></svg>Photos</button>
+    <button data-m="video" aria-pressed="false"><svg><use href="#i-video"/></svg>Video + call</button>
+    <button data-m="sound" aria-pressed="false"><svg><use href="#i-mic"/></svg>Bird call only</button>
+  </div>
+  <div class="jpage" id="idPhotoPane">
+    <h3 style="margin-top:0">Photo ID</h3>
+    <p class="note">Add 1–3 photos: the whole bird, its plumage or wings, and where it was.</p>
+    <div class="slots" id="slots"></div>
+    <div class="brow"><button class="btn alt" id="photoCam">📷 Take a photo</button><button class="btn alt" id="photoLib">🖼 Choose photos</button></div>
+    <input type="file" id="photoPick" accept="image/*" multiple hidden>
+    <input type="file" id="photoCamIn" accept="image/*" capture="environment" hidden>
+    <div class="brow"><button class="btn" id="idPhotoGo">Identify photos with Claude</button></div>
+  </div>
+  <div class="jpage" id="idVideoPane" hidden>
+    <h3 style="margin-top:0">Video ID · looks + bird call</h3>
+    <p class="note">Upload a phone video. BirdDex pulls clear still frames and the sound track on your phone, draws a spectrogram of the call, and lets Claude combine plumage, call and season.</p>
+    <div class="brow"><button class="btn alt" id="videoBtn">🎬 Upload or record a video</button></div>
+    <input type="file" id="videoPick" accept="video/*" hidden>
+    <div class="frames" id="frames" hidden></div>
+    <div id="videoAudio" hidden></div>
+    <div class="brow"><button class="btn" id="idVideoGo" disabled>Identify video with Claude</button></div>
+  </div>
+  <div class="jpage" id="idSoundPane" hidden>
+    <h3 style="margin-top:0">Bird-call Sound ID</h3>
+    <p class="note">Record a quick call or upload an audio clip or voice memo. The offline Acoustic Call Helper matches pitch, length and rhythm against all 24 birds, even without a key.</p>
+    <div class="brow"><button class="btn alt" id="recBtn">● Record a call</button><button class="btn alt" id="audioBtn">🎵 Upload audio clip</button></div>
+    <input type="file" id="audioPick" accept="audio/*,video/*" hidden>
+    <div id="soundAudio" hidden></div>
+    <div class="brow"><button class="btn" id="idSoundGo" disabled>Identify call with Claude</button></div>
+  </div>
+  <p class="status" id="idStatus" role="status"></p>
+  <p class="note" id="idKeyNote" style="text-align:center"></p>
+  <div class="brow" style="justify-content:center"><button class="btn alt sm" id="idClear">Clear Identify</button></div>
+  <div id="idResult"></div>
+</section>
+
+<section class="view" id="v-map" aria-label="Sightings map and log" hidden>
+  <div class="fam"><h2>Ketchikan Sightings Map</h2><span id="mapCount"></span></div>
+  <div id="mapWrap"><div id="sightmap" aria-label="Map of your bird sightings around Ketchikan"></div></div>
+  <div class="mapbar"><select class="f" id="mapBird" aria-label="Filter pins by species"></select><select class="f" id="mapSeason" aria-label="Filter pins by season"><option value="all">All seasons</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option></select><input class="search" id="mapQ" type="search" placeholder="Search sightings…" aria-label="Search sightings" style="margin:0"></div>
+  <p class="note">Tap a pin to see the sighting. Older journal entries without GPS appear at their named Ketchikan spot.</p>
   <div class="jpage">
-    <h2>Sighting Journal</h2>
+    <h2>Sighting Log</h2>
     <div class="stats" id="stats"></div>
     <form id="logForm">
       <h3>Log a sighting</h3>
       <label class="f" for="f-bird">Bird</label><select class="f" id="f-bird"></select>
-      <div class="two"><div><label class="f" for="f-date">Date</label><input class="f" id="f-date" type="date"></div><div><label class="f" for="f-count">How many?</label><input class="f" id="f-count" type="number" min="1" inputmode="numeric" placeholder="e.g. 2"></div></div>
+      <div class="two"><div><label class="f" for="f-date">Date</label><input class="f" id="f-date" type="date"></div><div><label class="f" for="f-time">Time</label><input class="f" id="f-time" type="time"></div></div>
+      <div class="two"><div><label class="f" for="f-count">How many?</label><input class="f" id="f-count" type="number" min="1" inputmode="numeric" placeholder="e.g. 2"></div>
+      <div><label class="f" for="f-habitat">Habitat</label><select class="f" id="f-habitat"></select></div></div>
       <label class="f" for="f-place">Ketchikan spot</label><select class="f" id="f-place"></select>
       <div id="otherWrap" hidden><label class="f" for="f-other">Other place</label><input class="f" id="f-other" type="text" placeholder="Where were you?"></div>
+      <label class="f">Location on map</label>
+      <div class="brow" style="margin-top:2px"><button class="btn alt sm" type="button" id="useLoc">◎ Use my location</button><button class="btn alt sm" type="button" id="dropPin">📌 Drop a pin on the map</button><button class="btn alt sm" type="button" id="clearPin">Clear pin</button></div>
+      <p class="pininfo" id="pinInfo"></p>
+      <label class="f" for="thumbPick">Photo (optional)</label>
+      <div class="brow" style="margin-top:2px"><button class="btn alt sm" type="button" id="thumbBtn">Add a photo</button><img id="thumbPrev" alt="Sighting photo preview" hidden style="width:84px;height:64px;object-fit:contain;background:#e9dcc0;border:1px solid var(--ink2);border-radius:2px"></div>
+      <input type="file" id="thumbPick" accept="image/*" hidden>
       <label class="f" for="f-notes">Notes (behavior, weather, calls…)</label><textarea class="f" id="f-notes" placeholder="e.g. Singing from the spruce tops at dawn"></textarea>
       <div class="brow"><button class="btn" type="submit">Save sighting</button></div>
     </form>
@@ -294,29 +424,47 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
     <div class="chips" id="lifelist" style="flex-wrap:wrap"></div>
     <h3>Sightings</h3>
     <div id="entries"></div>
-    <div class="brow"><button class="btn alt sm" id="exportBtn">Export journal</button><button class="btn alt sm" id="importBtn">Import journal</button></div>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <p class="note" style="text-align:center">Backups (export / import) are in Settings.</p>
     <p class="note" style="text-align:center">Saved only on this device (offline). Export a backup before clearing browser data.</p>
   </div>
 </section>
 
-<section class="view" id="v-about" aria-label="About" hidden>
+<section class="view" id="v-settings" aria-label="Settings" hidden>
+  <div class="jpage">
+    <h2>Settings</h2>
+    <div class="sec"><h4><svg><use href="#i-camera"/></svg>Claude Identify · Anthropic API key</h4>
+      <p class="note">Use the same Anthropic key as ShroomDex. It is saved only in this browser on this device, sent only to Anthropic when you identify, and never included in backups.</p>
+      <label class="f" for="keyIn">Anthropic API key</label><input class="f" id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-…">
+      <label class="f" for="modelSel">Model</label><select class="f" id="modelSel"></select>
+      <div class="brow"><button class="btn" id="keySave">Save &amp; test key</button><button class="btn alt" id="keyTest">Test saved key</button><button class="btn alt" id="keyRemove">Remove key</button></div>
+      <p class="status" id="keyStatus" role="status"></p>
+    </div>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>Backup · export / import</h4>
+      <p class="note">Sightings, map pins, photos and journal entries are saved on this device. Export a backup to keep them safe or move them to another device.</p>
+      <div class="brow"><button class="btn alt sm" id="backupExport">Export backup (JSON)</button><button class="btn alt sm" id="backupImport">Import backup</button><button class="btn alt sm" id="exportBtn">Export sightings only</button></div>
+      <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="sec"><h4><svg><use href="#i-moon"/></svg>Appearance</h4><div class="brow"><button class="btn alt sm" id="themeSet">Switch light / dark journal</button></div></div>
+  </div>
+<div id="aboutBlock" aria-label="About">
   <div class="jpage">
     <h2>About <span data-app-name>BirdDex</span></h2>
     <p><b data-app-name>BirdDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Bird Watching &amp; Migration field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the wild plant &amp; berry guide.</p>
-    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.3)</h4><ul><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters and a 12-month timeline for each bird</li><li>Month-by-month Ketchikan migration calendar</li><li>Personal sighting journal and life-list checklist, saved offline</li></ul></div>
-    <div class="sec"><h4><svg><use href="#i-wing"/></svg>Coming later</h4><ul><li>Camera photo ID and bird-call audio ID helpers</li><li>Migration alerts before spring and fall peaks</li><li>Links from the book’s seasonal Field Notes pages via QR codes</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.4)</h4><ul><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-wing"/></svg>Coming later</h4><ul><li>Migration alerts before spring and fall peaks</li><li>Links from the book’s seasonal Field Notes pages via QR codes</li></ul></div>
     <div class="sec warn"><h4><svg><use href="#i-safety"/></svg>Respect wildlife</h4><p>Watch from a distance, keep dogs leashed near nesting birds and tide flats, and never disturb nests.</p></div>
     <p class="note">Timelines are typical patterns for the Ketchikan area and shift a little from year to year.</p>
     <details class="cr"><summary>Photo credits (Wikimedia Commons)</summary><ul id="credits"></ul><li>Banner &amp; logo: original Strawberry Hills artwork.</li></details>
   </div>
+</div>
 </section>
 </main>
 <nav class="tabs" aria-label="Main">
-  <button class="tab" data-view="guide" aria-pressed="true"><svg><use href="#i-binos"/></svg><span>Guide</span></button>
-  <button class="tab" data-view="calendar" aria-pressed="false"><svg><use href="#i-migration"/></svg><span>Migration</span></button>
-  <button class="tab" data-view="journal" aria-pressed="false"><svg><use href="#i-journal"/></svg><span>Journal</span></button>
-  <button class="tab" data-view="about" aria-pressed="false"><svg><use href="#i-feather"/></svg><span>About</span></button>
+  <button class="tab" data-view="guide" aria-pressed="true"><svg><use href="#i-binos"/></svg><span>Dex</span></button>
+  <button class="tab" data-view="identify" aria-pressed="false"><svg><use href="#i-camera"/></svg><span>Identify</span></button>
+  <button class="tab" data-view="map" aria-pressed="false"><svg><use href="#i-map"/></svg><span>Map</span></button>
+  <button class="tab" data-view="settings" aria-pressed="false"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
 </nav>
 </div>
 <div class="ov" id="ovl" hidden></div>
@@ -325,7 +473,7 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.3", storageKey: "birddex" };
+const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.4", storageKey: "birddex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "merganser": "Bengt Nyman from Vaxholm, Sweden, CC BY 2.0, via Wikimedia Commons", "robin": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "sparrow": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "oyc": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons", "loon": "John Picken from Chicago, USA, CC BY 2.0, via Wikimedia Commons", "sapsucker": "Kevin Cole from Pacific Coast, USA, CC BY 2.0, via Wikimedia Commons"};
 
 const BIRDS = [
@@ -609,7 +757,7 @@ function badgeDefs(uid){
 let _bid = 0;
 function badgeFrame(inner, tint){
   const uid = "u"+(++_bid);
-  return '<svg class="sbadge" viewBox="0 0 100 100" aria-hidden="true">'+badgeDefs(uid)
+  return '<svg class="sbadge" viewBox="-6 -6 112 112" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+badgeDefs(uid)
    + '<circle cx="50" cy="50" r="49" fill="#3b2a1a"/><circle cx="50" cy="50" r="45.5" fill="url(#bg'+uid+')" stroke="#3b2a1a" stroke-width="1.2"/>'
    + '<g clip-path="url(#bc'+uid+')">'+(tint||'')+'<rect width="100" height="100" filter="url(#bn'+uid+')"/>'+inner+'</g>'
    + '<circle cx="50" cy="50" r="41.5" fill="none" stroke="#6b4e2e" stroke-width=".9" stroke-dasharray="1 3" stroke-linecap="round"/></svg>';
@@ -680,7 +828,7 @@ function openBird(id){
    '<div class="sec"><h4>'+icon("pin")+'Best Ketchikan viewing spots</h4><div class="spots">'+(b.view||b.spots).map(x=>'<span>'+icon("pin")+esc(x)+'</span>').join("")+'</div>'+(b.view?'<p class="note" style="margin-top:5px">Also: '+b.spots.map(esc).join(" · ")+'</p>':'')+'</div>'+
    (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your sightings ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.count?' · '+e.count+' seen':'')+'</p>').join("")+'</div>':'')+
    '<div class="brow"><button class="btn" id="logThis">Log a sighting</button><button class="btn alt" id="closeThis">Close</button></div>');
-  $("#logThis").onclick=()=>{ closeSheet(); showView("journal"); $("#f-bird").value=id; $("#f-bird").focus(); };
+  $("#logThis").onclick=()=>{ closeSheet(); showView("map"); $("#f-bird").value=id; $("#logForm").scrollIntoView({behavior:"smooth"}); };
   $("#closeThis").onclick=closeSheet;
 }
 function renderCalendar(){
@@ -706,46 +854,603 @@ function renderCalendar(){
   $("#calNow").innerHTML = here.sort((a,b)=>b.m[calMonth]-a.m[calMonth]).map(b=>'<button class="chp" data-id="'+b.id+'">'+esc(b.n)+'</button>').join("");
   $$("#calNow .chp").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
 }
+function render(){ if(view==="guide"){ renderGuide(); renderCalendar(); } if(view==="map"){ renderJournal(); initMap(); } if(view==="identify") updateIdButtons(); }
+
+/* ===================== BirdDex v0.4: Identify (photo · video + bird-call sound) ===================== */
+const KEY_STORE = APP_CONFIG.storageKey + "-anthropic-key";
+const MODEL_STORE = APP_CONFIG.storageKey + "-model";
+const MODELS = [["claude-sonnet-5-5","Claude Sonnet 5.5 (recommended, same as ShroomDex)"],["claude-opus-5-5","Claude Opus 5.5 (most careful)"],["claude-haiku-4-5","Claude Haiku 4.5 (fastest, cheapest)"]];
+const getKey = ()=>{ try{ return (localStorage.getItem(KEY_STORE)||"").trim(); }catch(e){ return ""; } };
+const getModel = ()=>{ try{ return localStorage.getItem(MODEL_STORE) || MODELS[0][0]; }catch(e){ return MODELS[0][0]; } };
+
+/* Acoustic call profiles for the 24 species: main frequency band (kHz), typical note length, syllables per second, pitch shape */
+const ACOUSTIC = {
+ rufous:{lo:3.5,hi:7.5,dur:"short",rate:"fast",shape:"flat",desc:"sharp chips and buzzy chatters; wing hum is a low buzz"},
+ eagle:{lo:2.0,hi:4.5,dur:"short",rate:"medium",shape:"down",desc:"high, thin, squeaky stuttering whistles"},
+ varied:{lo:2.0,hi:3.6,dur:"long",rate:"slow",shape:"flat",desc:"one long, pure, slightly buzzy whistle; long pauses"},
+ wren:{lo:2.5,hi:8.5,dur:"long",rate:"fast",shape:"warble",desc:"very long, rapid, bubbling cascade of trills"},
+ crane:{lo:0.6,hi:2.5,dur:"medium",rate:"fast",shape:"warble",desc:"loud, low, rolling bugled rattles"},
+ murrelet:{lo:4.0,hi:8.0,dur:"short",rate:"slow",shape:"down",desc:"high, thin “keer” calls over the water"},
+ heron:{lo:0.3,hi:1.6,dur:"short",rate:"slow",shape:"flat",desc:"deep, harsh, low croaks"},
+ jay:{lo:1.2,hi:4.0,dur:"short",rate:"medium",shape:"flat",desc:"harsh, raspy scolding series"},
+ raven:{lo:0.4,hi:2.0,dur:"medium",rate:"slow",shape:"flat",desc:"deep, throaty croaks and hollow knocks"},
+ chickadee:{lo:3.0,hi:5.0,dur:"medium",rate:"medium",shape:"down",desc:"whistled “fee-bee-bee”, or buzzy “chick-a-dee-dee”"},
+ scoter:{lo:0.8,hi:3.0,dur:"short",rate:"slow",shape:"flat",desc:"mostly silent; low croaks and whistles"},
+ harlequin:{lo:2.0,hi:4.5,dur:"medium",rate:"slow",shape:"up",desc:"high, squeaky, mouse-like squeals"},
+ siskin:{lo:2.5,hi:7.0,dur:"medium",rate:"fast",shape:"warble",desc:"twittering warble with a rising, buzzy “shreeee”"},
+ dipper:{lo:3.0,hi:7.0,dur:"long",rate:"fast",shape:"warble",desc:"loud, ringing, varied warbling song; sharp “zeet” calls"},
+ kingfisher:{lo:2.0,hi:6.0,dur:"medium",rate:"fast",shape:"flat",desc:"loud, dry, mechanical rattle"},
+ hermit:{lo:1.8,hi:4.5,dur:"medium",rate:"medium",shape:"warble",desc:"flute-like phrases, each starting with a long clear note"},
+ junco:{lo:3.0,hi:6.5,dur:"medium",rate:"fast",shape:"flat",desc:"dry, even musical trill on one pitch; sharp “tick” calls"},
+ kinglet:{lo:5.5,hi:9.5,dur:"medium",rate:"fast",shape:"up",desc:"very high, thin, accelerating song"},
+ merganser:{lo:0.5,hi:2.5,dur:"short",rate:"slow",shape:"flat",desc:"mostly silent; low croaks"},
+ robin:{lo:1.8,hi:4.0,dur:"medium",rate:"medium",shape:"warble",desc:"caroling “cheerily, cheer-up” phrases; clucking calls"},
+ sparrow:{lo:2.0,hi:6.0,dur:"medium",rate:"medium",shape:"down",desc:"clear whistles followed by a buzzy trill that falls at the end"},
+ oyc:{lo:2.0,hi:4.5,dur:"short",rate:"fast",shape:"flat",desc:"loud, piercing, whistled piping, often accelerating"},
+ loon:{lo:0.5,hi:2.5,dur:"long",rate:"slow",shape:"warble",desc:"long, haunting wails and tremolos"},
+ sapsucker:{lo:1.0,hi:4.0,dur:"medium",rate:"slow",shape:"flat",desc:"nasal, squealing “mew”; uneven drumming tattoo on wood"}
+};
+
+/* ---- image helpers ---- */
+function loadImageEl(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error("Could not read that image.")); im.src=src; }); }
+function fileToDataURL(f){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error("Could not read that file.")); r.readAsDataURL(f); }); }
+async function shrinkImage(src, max=1024, q=0.84){
+  const im = await loadImageEl(src);
+  const s = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement("canvas"); c.width=Math.max(1,Math.round(im.naturalWidth*s)); c.height=Math.max(1,Math.round(im.naturalHeight*s));
+  const g = c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg", q);
+}
+async function makeThumb(src, max=360){ return shrinkImage(src, max, 0.72); }
+
+/* ---- video frames ---- */
+function loadVideo(file){
+  return new Promise((res,rej)=>{
+    const v=document.createElement("video"); v.muted=true; v.playsInline=true; v.preload="auto"; v.setAttribute("playsinline","");
+    v.src=URL.createObjectURL(file);
+    const to=setTimeout(()=>rej(new Error("The video took too long to open.")),20000);
+    v.onloadedmetadata=()=>{ clearTimeout(to); res(v); };
+    v.onerror=()=>{ clearTimeout(to); rej(new Error("This video format could not be opened in the browser.")); };
+  });
+}
+function seekTo(v,t){ return new Promise(res=>{ let done=false; const fin=()=>{ if(done) return; done=true; v.removeEventListener("seeked",fin); res(); }; v.addEventListener("seeked",fin); try{ v.currentTime=t; }catch(e){ fin(); } setTimeout(fin,4000); }); }
+async function extractFrames(file, n=4){
+  const v = await loadVideo(file);
+  const dur = isFinite(v.duration) && v.duration>0 ? v.duration : 1;
+  const fracs = n===3 ? [.15,.5,.85] : [.1,.37,.63,.9];
+  const out=[];
+  for(const f of fracs){
+    await seekTo(v, Math.min(dur*f, Math.max(0,dur-0.05)));
+    const w=v.videoWidth||640, h=v.videoHeight||480;
+    if(!w||!h) continue;
+    const s=Math.min(1, 900/Math.max(w,h));
+    const c=document.createElement("canvas"); c.width=Math.round(w*s); c.height=Math.round(h*s);
+    c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+    out.push({t:dur*f, url:c.toDataURL("image/jpeg",0.84)});
+  }
+  const duration=dur; URL.revokeObjectURL(v.src);
+  return {frames:out, duration};
+}
+
+/* ---- audio decoding + FFT spectrogram ---- */
+async function decodeAudioFile(blob){
+  const buf = await blob.arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) throw new Error("This browser cannot analyze audio.");
+  const ctx = new AC();
+  try{ const ab = await new Promise((res,rej)=>{ const p=ctx.decodeAudioData(buf.slice(0), res, rej); if(p && p.then) p.then(res,rej); }); return ab; }
+  finally{ try{ ctx.close(); }catch(e){} }
+}
+function fft(re, im){
+  const n=re.length;
+  for(let i=1,j=0;i<n;i++){ let bit=n>>1; for(; j&bit; bit>>=1) j^=bit; j^=bit; if(i<j){ [re[i],re[j]]=[re[j],re[i]]; [im[i],im[j]]=[im[j],im[i]]; } }
+  for(let len=2; len<=n; len<<=1){
+    const ang=-2*Math.PI/len, wr=Math.cos(ang), wi=Math.sin(ang);
+    for(let i=0;i<n;i+=len){ let cr=1, ci=0;
+      for(let k=0;k<len/2;k++){
+        const ar=re[i+k+len/2]*cr - im[i+k+len/2]*ci, ai=re[i+k+len/2]*ci + im[i+k+len/2]*cr;
+        re[i+k+len/2]=re[i+k]-ar; im[i+k+len/2]=im[i+k]-ai; re[i+k]+=ar; im[i+k]+=ai;
+        const t=cr*wr-ci*wi; ci=cr*wi+ci*wr; cr=t;
+      } }
+  }
+}
+const SPEC_MAX_HZ = 11000;
+function analyzeAudio(ab){
+  const sr=ab.sampleRate, total=Math.min(ab.length, Math.floor(sr*45));
+  const mono=new Float32Array(total);
+  for(let ch=0; ch<ab.numberOfChannels; ch++){ const d=ab.getChannelData(ch); for(let i=0;i<total;i++) mono[i]+=d[i]/ab.numberOfChannels; }
+  const N=1024, hop=256, frames=Math.max(1, Math.floor((total-N)/hop)+1);
+  const win=new Float32Array(N); for(let i=0;i<N;i++) win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
+  const binHz=sr/N, maxBin=Math.min(N/2, Math.ceil(SPEC_MAX_HZ/binHz)), minBin=Math.max(1, Math.floor(250/binHz));
+  const spec=[]; const re=new Float32Array(N), im=new Float32Array(N);
+  let gmax=-Infinity;
+  for(let f=0; f<frames; f++){
+    const off=f*hop;
+    for(let i=0;i<N;i++){ re[i]=(mono[off+i]||0)*win[i]; im[i]=0; }
+    fft(re,im);
+    const mags=new Float32Array(maxBin);
+    for(let b=0;b<maxBin;b++){ const m=Math.sqrt(re[b]*re[b]+im[b]*im[b]); const db=20*Math.log10(m+1e-9); mags[b]=db; if(b>=minBin && db>gmax) gmax=db; }
+    spec.push(mags);
+  }
+  /* per-frame features relative to the loudest bin */
+  const thr = gmax - 38;
+  const dom=[], active=[], cent=[];
+  for(let f=0; f<frames; f++){
+    const m=spec[f]; let best=-1, bv=-Infinity, sw=0, sf=0, bandMax=-Infinity;
+    for(let b=minBin;b<maxBin;b++){ if(m[b]>bandMax){bandMax=m[b]; best=b;} }
+    for(let b=minBin;b<maxBin;b++){ const a=Math.pow(10,m[b]/20); sw+=a; sf+=a*b*binHz; }
+    const on = bandMax > thr && bandMax > gmax-30;
+    active.push(on); dom.push(on? best*binHz : 0); cent.push(sw? sf/sw : 0);
+  }
+  const actIdx = active.map((a,i)=>a?i:-1).filter(i=>i>=0);
+  const hopS = hop/sr;
+  const durS = total/sr;
+  if(actIdx.length < 2) return {silent:true, duration:durS, spec, maxBin, binHz, hopS, thr, gmax, sr};
+  /* dominant band: 10th–90th percentile of active dominant frequencies */
+  const ds = actIdx.map(i=>dom[i]).sort((a,b)=>a-b);
+  const pct = p => ds[Math.min(ds.length-1, Math.floor(p*(ds.length-1)))];
+  const bandLo=pct(.1), bandHi=pct(.9), peak=pct(.5);
+  /* call duration: longest active stretch (allowing short gaps) */
+  let best=0, cur=0, gap=0; const stretches=[];
+  for(let i=0;i<frames;i++){ if(active[i]){ cur+=gap+1; gap=0; } else if(cur){ gap++; if(gap>Math.round(0.12/hopS)){ stretches.push(cur); best=Math.max(best,cur); cur=0; gap=0; } } }
+  if(cur){ stretches.push(cur); best=Math.max(best,cur); }
+  const callDur = best*hopS;
+  /* pulses / cadence: count active onsets */
+  let onsets=0, inNote=false, offRun=0;
+  for(let i=0;i<frames;i++){ if(active[i]){ if(!inNote){ onsets++; inNote=true; } offRun=0; } else { offRun++; if(offRun>Math.round(0.05/hopS)) inNote=false; } }
+  const spanS = (actIdx[actIdx.length-1]-actIdx[0]+1)*hopS;
+  const rate = spanS>0 ? onsets/spanS : 0;
+  /* pitch contour: compare first and last third medians of active dominant freq, plus variability */
+  const third=Math.max(1,Math.floor(actIdx.length/3));
+  const med = arr => { const s=arr.slice().sort((a,b)=>a-b); return s[Math.floor(s.length/2)]||0; };
+  const first=med(actIdx.slice(0,third).map(i=>dom[i])), last=med(actIdx.slice(-third).map(i=>dom[i]));
+  const meanD = ds.reduce((a,b)=>a+b,0)/ds.length; const sd=Math.sqrt(ds.reduce((a,b)=>a+(b-meanD)*(b-meanD),0)/ds.length);
+  const cv = meanD? sd/meanD : 0;
+  let shape="flat";
+  if(cv>0.22) shape="warble";
+  else if(last > first*1.12) shape="up";
+  else if(last < first*0.89) shape="down";
+  /* spectrogram image */
+  const W=760, H=340, L=54, B=30, T=12, R=12;
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d");
+  g.fillStyle="#fbf3df"; g.fillRect(0,0,W,H);
+  const pw=W-L-R, ph=H-T-B;
+  const img=g.createImageData(pw, ph);
+  const floor=gmax-55;
+  for(let x=0;x<pw;x++){
+    const f=Math.min(frames-1, Math.floor(x/pw*frames)); const m=spec[f];
+    for(let y=0;y<ph;y++){
+      const hz=(1-y/ph)*SPEC_MAX_HZ; const b=hz/binHz; const b0=Math.floor(b), fr=b-b0;
+      const v = b0+1<maxBin ? m[b0]*(1-fr)+m[b0+1]*fr : (m[Math.min(b0,maxBin-1)]||-120);
+      const t=Math.max(0, Math.min(1, (v-floor)/(gmax-floor)));
+      /* parchment -> ochre -> rust -> ink */
+      let r,gg,bb;
+      if(t<0.5){ const u=t/0.5; r=251-u*(251-200); gg=243-u*(243-140); bb=223-u*(223-60); }
+      else { const u=(t-0.5)/0.5; r=200-u*(200-60); gg=140-u*(140-25); bb=60-u*(60-14); }
+      const o=(y*pw+x)*4; img.data[o]=r; img.data[o+1]=gg; img.data[o+2]=bb; img.data[o+3]=255;
+    }
+  }
+  g.putImageData(img, L, T);
+  g.strokeStyle="#3b2a1a"; g.lineWidth=1.2; g.strokeRect(L+.5,T+.5,pw,ph);
+  g.fillStyle="#3b2a1a"; g.font="13px Georgia, serif"; g.textAlign="right"; g.textBaseline="middle";
+  for(let k=0;k<=11;k+=1){ if(k%2 && k!==11) {} const y=T+ph-(k*1000/SPEC_MAX_HZ)*ph; if(k%2===0 || k===11){ g.fillText(k+"", L-6, y); g.fillRect(L-4,y,4,1);} }
+  g.save(); g.translate(13, T+ph/2); g.rotate(-Math.PI/2); g.textAlign="center"; g.fillText("kHz", 0, 0); g.restore();
+  g.textAlign="center"; g.textBaseline="top";
+  const step = durS>20?5: durS>8?2: durS>3?1:0.5;
+  for(let t=0;t<=durS+1e-6;t+=step){ const x=L+(t/durS)*pw; g.fillRect(x,T+ph,1,4); g.fillText((Math.round(t*10)/10)+"s", x, T+ph+6); }
+  const kHz = v => (v/1000).toFixed(1);
+  return { silent:false, duration:durS, callDur, bandLo, bandHi, peak, onsets, rate, shape, cv,
+    specURL:c.toDataURL("image/png"),
+    summary: "Dominant frequency band about "+kHz(bandLo)+"–"+kHz(bandHi)+" kHz (median peak "+kHz(peak)+" kHz); longest call/phrase about "+callDur.toFixed(2)+" s; "+onsets+" note"+(onsets===1?"":"s")+" ("+rate.toFixed(1)+" per second); pitch contour "+({flat:"mostly level",up:"rising",down:"falling",warble:"warbling / varied"}[shape])+"; clip length "+durS.toFixed(1)+" s." };
+}
+function matchAcoustic(a){
+  if(!a || a.silent) return [];
+  const lo=a.bandLo/1000, hi=a.bandHi/1000, pk=a.peak/1000;
+  const durCat = a.callDur < 0.3 ? "short" : a.callDur < 1.2 ? "medium" : "long";
+  const rateCat = a.rate < 1.2 ? "slow" : a.rate < 4 ? "medium" : "fast";
+  const season = SEASON_OF(CUR);
+  const res = BIRDS.map(b=>{
+    const p=ACOUSTIC[b.id]; if(!p) return null;
+    let s=0;
+    const ov = Math.max(0, Math.min(hi,p.hi) - Math.max(lo,p.lo));
+    const span = Math.max(0.2, hi-lo);
+    s += 40*Math.min(1, ov/Math.min(span, p.hi-p.lo));
+    if(pk>=p.lo && pk<=p.hi) s += 15;
+    const order={short:0,medium:1,long:2}, rorder={slow:0,medium:1,fast:2};
+    s += 15 - 7.5*Math.abs(order[durCat]-order[p.dur]);
+    s += 12 - 6*Math.abs(rorder[rateCat]-rorder[p.rate]);
+    if(a.shape===p.shape) s += 10; else if(a.shape==="warble"||p.shape==="warble") s += 3;
+    if(b.m[CUR]>0) s += 8 * (b.m[CUR]/3);
+    return {id:b.id, score:Math.max(0,Math.round(s)), desc:p.desc, present:b.m[CUR]>0, season};
+  }).filter(Boolean).sort((x,y)=>y.score-x.score);
+  const top=res[0]?.score||1;
+  res.forEach(r=>r.pct=Math.round(Math.min(95, r.score/Math.max(top,1)*88)));
+  return res.slice(0,5);
+}
+
+/* ---- Identify state & UI ---- */
+const ID = { mode:"photo", photos:[null,null,null], video:null, frames:[], audio:null, matches:[], result:null, busy:false, rec:null };
+const SLOT_LABELS = ["Whole bird", "Plumage / wings", "Habitat / setting"];
+
+function idModeButtons(){
+  $$("#idmodes button").forEach(b=>{ const on=b.dataset.m===ID.mode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  $("#idPhotoPane").hidden = ID.mode!=="photo";
+  $("#idVideoPane").hidden = ID.mode!=="video";
+  $("#idSoundPane").hidden = ID.mode!=="sound";
+}
+function renderSlots(){
+  $("#slots").innerHTML = SLOT_LABELS.map((l,i)=>'<div class="slot" data-i="'+i+'" role="button" tabindex="0" aria-label="Add photo: '+l+'">'+(ID.photos[i]?'<img src="'+ID.photos[i]+'" alt="'+l+' photo"><button class="x" data-i="'+i+'" aria-label="Remove photo">×</button>':'<svg aria-hidden="true"><use href="#i-camera"/></svg><span>'+l+'</span>')+'</div>').join("");
+  $$("#slots .slot").forEach(s=>{ const pick=()=>{ if(ID.photos[+s.dataset.i]) return; $("#photoPick").dataset.slot=s.dataset.i; $("#photoPick").click(); };
+    s.onclick=e=>{ if(e.target.classList.contains("x")) return; pick(); }; s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } }; });
+  $$("#slots .x").forEach(x=>x.onclick=e=>{ e.stopPropagation(); ID.photos[+x.dataset.i]=null; renderSlots(); });
+  updateIdButtons();
+}
+function renderFrames(){
+  $("#frames").innerHTML = ID.frames.map((f,i)=>'<figure><img src="'+f.url+'" alt="Video frame '+(i+1)+'"><figcaption>'+f.t.toFixed(1)+' s</figcaption></figure>').join("");
+  $("#frames").hidden = !ID.frames.length;
+}
+function renderAcoustic(target){
+  const el=$(target); const a=ID.audio;
+  if(!a){ el.innerHTML=""; el.hidden=true; return; }
+  el.hidden=false;
+  if(a.silent){ el.innerHTML='<p class="status">No clear bird-call sound was found in this clip (it may be silent, windy, or too quiet). Visual ID can still run.</p>'; ID.matches=[]; return; }
+  ID.matches = matchAcoustic(a);
+  const shapeTxt={flat:"Level",up:"Rising",down:"Falling",warble:"Warbling"}[a.shape];
+  el.innerHTML = '<div class="specwrap"><img src="'+a.specURL+'" alt="Spectrogram of the bird call (frequency over time)"></div>'
+   + '<div class="acou"><div><small>Dominant band</small><b>'+(a.bandLo/1000).toFixed(1)+'–'+(a.bandHi/1000).toFixed(1)+' kHz</b></div><div><small>Longest call</small><b>'+a.callDur.toFixed(2)+' s</b></div><div><small>Cadence</small><b>'+a.onsets+' notes · '+a.rate.toFixed(1)+'/s</b></div><div><small>Pitch contour</small><b>'+shapeTxt+'</b></div></div>'
+   + '<h4 style="margin-top:8px">'+icon("call")+' Offline Acoustic Call Helper · closest call matches</h4>'
+   + '<div class="calls">'+ID.matches.map(m=>{ const b=BIRDS.find(x=>x.id===m.id); return '<button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(b.n)+'</b><br><small style="font-style:italic;color:var(--ink2)">'+esc(m.desc)+(m.present?' · here in '+MONTHS[CUR]:' · not usual in '+MONTHS[CUR])+'</small><span class="bar" style="display:block;margin-top:3px"><i style="width:'+m.pct+'%"></i></span></span><span class="pc">'+m.pct+'%</span></button>'; }).join("")+'</div>'
+   + '<p class="note">Local matching by pitch, length, rhythm and season. It works offline and is a guide, not a certainty.</p>';
+  $$(".cm", el).forEach(b=>b.onclick=()=>openBird(b.dataset.id));
+}
+function updateIdButtons(){
+  const hasKey = !!getKey();
+  const photoN = ID.photos.filter(Boolean).length;
+  const canPhoto = photoN>0;
+  const canVideo = ID.frames.length>0 || (ID.audio && !ID.audio.silent);
+  const canSound = ID.audio && !ID.audio.silent && ID.mode==="sound";
+  $("#idPhotoGo").disabled = !canPhoto || ID.busy;
+  $("#idVideoGo").disabled = !canVideo || ID.busy;
+  $("#idSoundGo").disabled = !canSound || ID.busy;
+  const note = hasKey ? "" : " Add your Anthropic key in Settings to use Claude photo/video ID; the offline call helper still works without one.";
+  $("#idKeyNote").textContent = (hasKey ? "Claude ("+(MODELS.find(m=>m[0]===getModel())||MODELS[0])[0]+") is ready. Your key stays only on this device." : "No Anthropic key saved yet.") + note;
+}
+function setStatus(msg, spin){ const s=$("#idStatus"); s.innerHTML = msg ? ((spin?'<span class="spin"></span>':"")+esc(msg)) : ""; }
+
+async function addPhotoFiles(files, slot){
+  const list=[...files].filter(f=>/^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(f.name));
+  if(!list.length){ toast("Please choose a photo."); return; }
+  let idx = slot!=null ? slot : ID.photos.findIndex(p=>!p);
+  for(const f of list){
+    if(idx<0 || idx>2) idx = ID.photos.findIndex(p=>!p);
+    if(idx<0) break;
+    try{ ID.photos[idx] = await shrinkImage(await fileToDataURL(f)); }catch(e){ toast(e.message); }
+    idx = ID.photos.findIndex(p=>!p);
+  }
+  renderSlots();
+}
+async function handleVideo(file){
+  if(!file) return;
+  ID.video=file; ID.frames=[]; ID.audio=null; ID.result=null; $("#idResult").innerHTML="";
+  setStatus("Pulling still frames from your video…", true);
+  try{ const r=await extractFrames(file,4); ID.frames=r.frames; }catch(e){ toast(e.message); }
+  renderFrames();
+  setStatus("Listening to the video's sound track…", true);
+  try{ const ab=await decodeAudioFile(file); ID.audio=analyzeAudio(ab); }
+  catch(e){ ID.audio=null; $("#videoAudio").innerHTML='<p class="status">Could not read sound from this video ('+esc(e.message||"no audio track")+'). The still frames can still be identified.</p>'; $("#videoAudio").hidden=false; }
+  if(ID.audio) renderAcoustic("#videoAudio");
+  setStatus(ID.frames.length+" frames extracted"+(ID.audio && !ID.audio.silent ? " · bird-call sound analyzed." : "."));
+  updateIdButtons();
+}
+async function handleAudioClip(blob, label){
+  ID.frames=[]; ID.result=null; $("#idResult").innerHTML="";
+  setStatus("Analyzing the bird call…", true);
+  try{ ID.audio=analyzeAudio(await decodeAudioFile(blob)); renderAcoustic("#soundAudio"); setStatus((label||"Clip")+" analyzed."); }
+  catch(e){ ID.audio=null; setStatus("Could not read that audio clip. Try an MP3, M4A, WAV or a phone voice memo."); }
+  updateIdButtons();
+}
+async function toggleRecord(){
+  const btn=$("#recBtn");
+  if(ID.rec){ ID.rec.stop(); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ toast("Recording isn't available here. Upload an audio clip instead."); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr = new MediaRecorder(stream); const chunks=[];
+    mr.ondataavailable=e=>{ if(e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); ID.rec=null; btn.textContent="● Record a call"; btn.classList.remove("rec"); handleAudioClip(new Blob(chunks,{type:mr.mimeType||"audio/mp4"}), "Recording"); };
+    mr.start(); ID.rec=mr; btn.textContent="■ Stop recording"; btn.classList.add("rec"); setStatus("Recording… hold the phone toward the bird, then tap Stop.", true);
+    setTimeout(()=>{ if(ID.rec===mr && mr.state==="recording") mr.stop(); }, 20000);
+  }catch(e){ toast("Microphone not allowed. You can upload an audio clip or video instead."); }
+}
+
+/* ---- Claude ---- */
+function speciesCatalog(){
+  return BIRDS.map(b=>b.id+": "+b.n+" ("+b.s+"); "+b.fid+" Call: "+(b.cue||b.call||"")+" Months present (Jan-Dec, 0-3): "+b.m.join("")).join("\n");
+}
+function parseJSON(txt){ const a=txt.indexOf("{"), b=txt.lastIndexOf("}"); if(a<0||b<a) return null; try{ return JSON.parse(txt.slice(a,b+1)); }catch(e){ return null; } }
+async function askClaude(images, prompt){
+  const key=getKey();
+  if(!key) throw new Error("Add your Anthropic API key in Settings first.");
+  if(!navigator.onLine) throw new Error("You are offline. The offline Acoustic Call Helper still works.");
+  const content = images.map(im=>{ const [head,data]=im.split(","); const mt=(head.match(/data:([^;]+)/)||[])[1]||"image/jpeg"; return {type:"image", source:{type:"base64", media_type:mt, data}}; });
+  content.push({type:"text", text:prompt});
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(), 60000);
+  let r;
+  try{
+    r = await fetch("https://api.anthropic.com/v1/messages",{method:"POST", signal:ctl.signal,
+      headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:getModel(), max_tokens:1200, messages:[{role:"user", content}]})});
+  }catch(e){ clearTimeout(tm); throw new Error(e.name==="AbortError" ? "Claude took too long to answer. Try again." : "Could not reach Claude ("+(e.message||e)+")."); }
+  clearTimeout(tm);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error("Claude error: "+((j.error&&j.error.message)||("HTTP "+r.status)));
+  const txt=(j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("");
+  const o=parseJSON(txt); if(!o) throw new Error("Claude's answer could not be read. Try again.");
+  return o;
+}
+function idPrompt(kind){
+  const now = MONTHS[CUR];
+  let p = "You are helping a bird watcher in Ketchikan, Southeast Alaska identify a bird. Current month: "+now+" ("+SEASON_OF(CUR)+").\n";
+  if(kind==="photo") p += "The attached image(s) are her photos (whole bird, plumage/wings, habitat).\n";
+  if(kind==="video") p += "The attached images are still frames pulled from her phone video, followed by a spectrogram (time vs frequency, 0–11 kHz) of the video's sound.\n";
+  if(kind==="sound") p += "The attached image is a spectrogram (time vs frequency, 0–11 kHz) of a recorded bird call. Identify by sound.\n";
+  if(ID.audio && !ID.audio.silent && kind!=="photo"){
+    p += "On-device acoustic analysis: "+ID.audio.summary+"\nLocal acoustic call-cue matches (closest first): "+ID.matches.map(m=>m.id+" "+m.pct+"%").join(", ")+".\nCombine plumage in the frames, the spectrogram shape, these acoustic cues, and Ketchikan season/habitat.\n";
+  } else if(kind!=="photo") p += "No usable sound was found; identify from the frames only.\n";
+  p += "Choose ONLY from this list of 24 species (id: details):\n"+speciesCatalog()+"\nIf the bird is clearly none of these, still give the closest, set status \"not_in_list\" and name it in note.\n";
+  p += 'Reply with JSON only: {"status":"ok"|"not_in_list"|"unclear","matches":[{"id":"...","pct":0-100,"why":"short visual/acoustic reasons"}],"acoustic_notes":"how the call/spectrogram supports or conflicts (empty if no sound)","lookalikes":"short lookalike notes","note":"short overall note"} with 1 to 3 matches, best first.';
+  return p;
+}
+async function runIdentify(kind){
+  if(ID.busy) return;
+  ID.busy=true; updateIdButtons(); $("#idResult").innerHTML="";
+  setStatus("Asking Claude to identify…", true);
+  try{
+    let imgs=[];
+    if(kind==="photo") imgs = ID.photos.filter(Boolean);
+    if(kind==="video"){ imgs = ID.frames.map(f=>f.url); if(ID.audio && !ID.audio.silent) imgs.push(ID.audio.specURL); }
+    if(kind==="sound"){ imgs = [ID.audio.specURL]; }
+    const o = await askClaude(imgs, idPrompt(kind));
+    const seen=new Set();
+    const ms=(Array.isArray(o.matches)?o.matches:[]).map(m=>{ let v=parseFloat(m&&m.pct); if(v>0&&v<=1) v*=100; return {id:String(m&&m.id||"").trim().toLowerCase(), pct:isFinite(v)?Math.max(0,Math.min(100,Math.round(v))):null, why:String(m&&m.why||"")}; }).filter(m=>BIRDS.some(b=>b.id===m.id)&&!seen.has(m.id)&&seen.add(m.id)).slice(0,3);
+    ID.result = {kind, status:o.status||"ok", matches:ms, acoustic:String(o.acoustic_notes||""), look:String(o.lookalikes||""), note:String(o.note||""), preview: imgs.find(i=>!i.startsWith("data:image/png")) || null};
+    renderResult();
+    setStatus("");
+  }catch(e){ setStatus(e.message); }
+  ID.busy=false; updateIdButtons();
+}
+function renderResult(){
+  const r=ID.result, el=$("#idResult"); if(!r){ el.innerHTML=""; return; }
+  if(!r.matches.length){ el.innerHTML='<div class="jpage result"><h3>No clear match</h3><p>'+esc(r.note||"Try a closer or clearer photo, or a cleaner recording.")+'</p></div>'; return; }
+  const top=r.matches[0], b=BIRDS.find(x=>x.id===top.id);
+  const thumb = r.kind==="photo" ? ID.photos.filter(Boolean)[0] : (ID.frames[0]&&ID.frames[0].url);
+  el.innerHTML = '<div class="jpage result"><h3>Identification result</h3>'
+   + (r.status==="not_in_list"?'<p class="status">This may be a bird that is not in the BirdDex list yet. Closest match:</p>':r.status==="unclear"?'<p class="status">The photo or sound was hard to judge. Closest match:</p>':'')
+   + '<div class="top">'+birdBadge(b.id)+(thumb?'<img class="rp" src="'+thumb+'" alt="Your '+r.kind+'">':'')+'<div><h2 style="font-size:24px">'+esc(b.n)+'</h2><div class="sci" style="font-style:italic">'+esc(b.s)+'</div>'+(top.pct!=null?'<span class="conf'+(top.pct<50?' low':'')+'">'+top.pct+'% confidence</span>':'')+'</div></div>'
+   + (top.why?'<p>'+esc(top.why)+'</p>':'')
+   + (r.note?'<p>'+esc(r.note)+'</p>':'')
+   + (r.acoustic?'<div class="sec"><h4>'+icon("call")+'Acoustic match notes</h4><p>'+esc(r.acoustic)+'</p></div>':'')
+   + (r.look?'<div class="sec"><h4>'+icon("eye")+'Lookalike notes</h4><p>'+esc(r.look)+'</p></div>':'')
+   + (r.matches.length>1?'<div class="sec alt"><h4>Other possibilities</h4><div class="calls">'+r.matches.slice(1).map(m=>{ const x=BIRDS.find(y=>y.id===m.id); return '<button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(x.n)+'</b>'+(m.why?'<br><small>'+esc(m.why)+'</small>':'')+'</span>'+(m.pct!=null?'<span class="pc">'+m.pct+'%</span>':'')+'</button>'; }).join("")+'</div></div>':'')
+   + '<div class="brow"><button class="btn" id="saveSight">📍 Save to Sightings Map</button><button class="btn alt" id="openTop">Open in Dex</button></div>'
+   + '<p class="note">AI suggestions can be wrong. Compare with the Dex entry before adding it to your life list.</p></div>';
+  $("#saveSight").onclick=()=>startSightingFromIdentify(top.id, thumb);
+  $("#openTop").onclick=()=>openBird(top.id);
+  $$("#idResult .cm").forEach(x=>x.onclick=()=>openBird(x.dataset.id));
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function initIdentify(){
+  $$("#idmodes button").forEach(b=>b.onclick=()=>{ ID.mode=b.dataset.m; idModeButtons(); if(ID.mode==="sound") renderAcoustic("#soundAudio"); if(ID.mode==="video") renderAcoustic("#videoAudio"); updateIdButtons(); });
+  $("#photoCam").onclick=()=>{ $("#photoPick").dataset.slot=""; $("#photoCamIn").click(); };
+  $("#photoLib").onclick=()=>{ $("#photoPick").dataset.slot=""; $("#photoPick").click(); };
+  $("#photoPick").onchange=e=>{ const s=e.target.dataset.slot; addPhotoFiles(e.target.files, s===""||s==null?null:+s); e.target.value=""; };
+  $("#photoCamIn").onchange=e=>{ addPhotoFiles(e.target.files, null); e.target.value=""; };
+  $("#videoPick").onchange=e=>{ handleVideo(e.target.files[0]); e.target.value=""; };
+  $("#audioPick").onchange=e=>{ if(e.target.files[0]) handleAudioClip(e.target.files[0], "Audio clip"); e.target.value=""; };
+  $("#recBtn").onclick=toggleRecord;
+  $("#idPhotoGo").onclick=()=>runIdentify("photo");
+  $("#idVideoGo").onclick=()=>runIdentify("video");
+  $("#idSoundGo").onclick=()=>runIdentify("sound");
+  $("#idClear").onclick=()=>{ ID.photos=[null,null,null]; ID.frames=[]; ID.audio=null; ID.result=null; ID.matches=[]; $("#idResult").innerHTML=""; $("#videoAudio").innerHTML=""; $("#soundAudio").innerHTML=""; renderFrames(); renderSlots(); setStatus(""); };
+  idModeButtons(); renderSlots(); renderFrames();
+}
+
+/* ===================== BirdDex v0.4: Sightings Map & Log ===================== */
+const KETCHIKAN = [55.3422, -131.6461];
+const SPOT_LL = {
+ "Ward Lake":[55.4125,-131.6970], "Totem Bight State Historical Park":[55.3880,-131.7370], "Settlers Cove State Recreation Site":[55.5070,-131.7370],
+ "Saxman Totem Park":[55.3190,-131.5950], "Ketchikan Creek & Creek Street":[55.3415,-131.6425], "Perseverance Trail":[55.3495,-131.6330],
+ "Herring Cove":[55.3260,-131.5240], "Mountain Point":[55.2930,-131.5380], "Tongass Narrows":[55.3460,-131.6600], "Thomas Basin harbor":[55.3395,-131.6470],
+ "Carlanna Lake trail":[55.3560,-131.6900], "Ward Cove & Ward Creek estuary":[55.4040,-131.7280], "Clover Passage":[55.4760,-131.7900], "Deer Mountain":[55.3620,-131.6080]
+};
+const HAB_LABEL = {shore:"Shore & salt water", forest:"Rainforest", stream:"Streams & creeks", wetland:"Estuaries & wetlands", town:"Town & feeders"};
+let MAP=null, MARKERS=null, PENDING=null, PLACING=false, mapFilter={bird:"all", season:"all", q:""}, leafletPromise=null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(true);
+  if(leafletPromise) return leafletPromise;
+  leafletPromise = new Promise(res=>{
+    const css=document.createElement("link"); css.rel="stylesheet"; css.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"; document.head.appendChild(css);
+    const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+    const to=setTimeout(()=>res(!!window.L), 12000);
+    s.onload=()=>{ clearTimeout(to); res(!!window.L); }; s.onerror=()=>{ clearTimeout(to); res(false); };
+    document.head.appendChild(s);
+  });
+  return leafletPromise;
+}
+const entryLL = e => (typeof e.lat==="number" && typeof e.lng==="number") ? [e.lat,e.lng] : (SPOT_LL[e.place]||null);
+function entrySeason(e){ const m = e.date ? (+e.date.split("-")[1])-1 : CUR; return SEASON_OF(m); }
+function filteredLog(){
+  const q=mapFilter.q.trim().toLowerCase();
+  return getLog().filter(e=>{
+    const b=BIRDS.find(x=>x.id===e.bird);
+    if(mapFilter.bird!=="all" && e.bird!==mapFilter.bird) return false;
+    if(mapFilter.season!=="all" && entrySeason(e)!==mapFilter.season) return false;
+    if(q && !((b?b.n:e.bird)+" "+(e.place||"")+" "+(e.notes||"")+" "+(e.habitat||"")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function pinIcon(e){
+  const b=BIRDS.find(x=>x.id===e.bird);
+  const inner = e.thumb ? '<img src="'+e.thumb+'" alt="">' : birdBadge(b?b.id:"eagle");
+  return L.divIcon({className:"bp", html:'<div style="width:36px;height:42px;position:relative"><div style="width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#f6edd8;border:2px solid #3b2a1a;overflow:hidden;display:grid;place-items:center"><div style="transform:rotate(45deg);width:30px;height:30px;display:grid;place-items:center">'+inner+'</div></div></div>', iconSize:[36,42], iconAnchor:[18,40], popupAnchor:[0,-38]});
+}
+function popupHTML(e){
+  const b=BIRDS.find(x=>x.id===e.bird);
+  return '<div style="min-width:170px;max-width:230px;font-family:Georgia,serif">'+(e.thumb?'<img src="'+e.thumb+'" alt="" style="display:block;width:100%;max-height:130px;object-fit:contain;background:#efe0bd;margin-bottom:4px">':'')
+   +'<b style="font-size:16px">'+esc(b?b.n:e.bird)+'</b><br><small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+'</small><br><small>📍 '+esc(e.place||"Ketchikan area")+(SPOT_LL[e.place]&&e.lat==null?' (approx. spot)':'')+'</small>'
+   +(e.habitat?'<br><small>Habitat: '+esc(HAB_LABEL[e.habitat]||e.habitat)+'</small>':'')+(e.count?'<br><small>'+esc(e.count)+' seen</small>':'')
+   +(e.notes?'<div style="margin-top:3px;font-style:italic">'+esc(e.notes)+'</div>':'')
+   +'<div style="margin-top:5px"><button class="btn alt sm popOpen" data-id="'+esc(e.bird)+'" style="padding:2px 8px">Open in Dex</button> <button class="btn alt sm popDel" data-id="'+esc(e.id)+'" style="padding:2px 8px">Delete</button></div></div>';
+}
+async function initMap(){
+  const ok = await loadLeaflet();
+  const el=$("#sightmap");
+  if(!ok){ el.innerHTML='<div class="mapfb">The interactive map could not load (offline or map service unavailable). Your sightings are still listed and saved below, and GPS locations are kept.</div>'; return; }
+  if(MAP){ setTimeout(()=>MAP.invalidateSize(), 50); return; }
+  MAP = L.map(el, {scrollWheelZoom:false}).setView(KETCHIKAN, 11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
+  MARKERS = L.layerGroup().addTo(MAP);
+  MAP.on("click", ev=>{ if(!PLACING) return; setPending(ev.latlng.lat, ev.latlng.lng, "Dropped pin"); stopPlacing(); });
+  el.addEventListener("click", ev=>{ const t=ev.target.closest(".popOpen,.popDel"); if(!t) return; if(t.classList.contains("popOpen")) openBird(t.dataset.id); else deleteSighting(t.dataset.id); });
+  renderMarkers(true);
+  setTimeout(()=>MAP.invalidateSize(), 80);
+}
+function renderMarkers(fit){
+  if(!MAP || !MARKERS) return;
+  MARKERS.clearLayers();
+  const pts=[];
+  filteredLog().forEach(e=>{ const ll=entryLL(e); if(!ll) return; const m=L.marker(ll,{icon:pinIcon(e), title:(BIRDS.find(x=>x.id===e.bird)||{}).n||""}); m.bindPopup(popupHTML(e)); MARKERS.addLayer(m); pts.push(ll); });
+  if(PENDING){ L.circleMarker([PENDING.lat,PENDING.lng],{radius:9,color:"#9b2c2c",fillColor:"#d8762e",fillOpacity:.9,weight:2}).addTo(MARKERS); }
+  if(fit && pts.length) MAP.fitBounds(L.latLngBounds(pts).pad(0.25), {maxZoom:13});
+}
+function setPending(lat,lng,label){
+  PENDING={lat:+lat.toFixed(6), lng:+lng.toFixed(6)};
+  $("#pinInfo").textContent = "Pin set: "+PENDING.lat.toFixed(5)+", "+PENDING.lng.toFixed(5)+(label?" ("+label+")":"");
+  renderMarkers(false);
+}
+function stopPlacing(){ PLACING=false; $("#mapWrap").classList.remove("placing"); $("#dropPin").textContent="📌 Drop a pin on the map"; }
+function useMyLocation(cb){
+  if(!navigator.geolocation){ toast("Location isn't available in this browser. Drop a pin instead."); return; }
+  toast("Finding your location…");
+  navigator.geolocation.getCurrentPosition(p=>{ setPending(p.coords.latitude, p.coords.longitude, "±"+Math.round(p.coords.accuracy)+" m"); if(MAP) MAP.setView([p.coords.latitude,p.coords.longitude], 14); if(cb) cb(); },
+    ()=>toast("Location not available or not allowed. Drop a pin on the map instead."), {enableHighAccuracy:true, timeout:12000});
+}
+function deleteSighting(id){ save(LOG_KEY, getLog().filter(e=>e.id!==id)); renderJournal(); renderGuide(); renderMarkers(false); toast("Sighting removed."); }
+function startSightingFromIdentify(id, thumb){
+  showView("map");
+  $("#f-bird").value=id; $("#f-date").value=today();
+  const d=new Date(); $("#f-time").value=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  SIGHT.thumb = thumb ? null : null;
+  SIGHT.pendingThumb = thumb || null;
+  if(thumb) makeThumb(thumb).then(t=>{ SIGHT.pendingThumb=t; $("#thumbPrev").src=t; $("#thumbPrev").hidden=false; }).catch(()=>{});
+  $("#logForm").scrollIntoView({behavior:"smooth", block:"start"});
+  toast("Check the details, set a location, then save.");
+}
+const SIGHT = { pendingThumb:null };
 function renderJournal(){
-  const log = getLog().slice().sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+  const log = filteredLog().slice().sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+  const all=getLog();
   const seen = seenIds();
-  $("#stats").innerHTML = '<div class="stat"><b>'+seen.size+'</b><span>of '+BIRDS.length+' species</span></div><div class="stat"><b>'+log.length+'</b><span>sightings logged</span></div><div class="stat"><b>'+new Set(log.map(e=>e.place)).size+'</b><span>places visited</span></div>';
+  const mapped = all.filter(e=>entryLL(e)).length;
+  $("#stats").innerHTML = '<div class="stat"><b>'+seen.size+'</b><span>of '+BIRDS.length+' species</span></div><div class="stat"><b>'+all.length+'</b><span>sightings logged</span></div><div class="stat"><b>'+mapped+'</b><span>on the map</span></div>';
   $("#lifelist").innerHTML = BIRDS.map(b=>'<button class="chp'+(seen.has(b.id)?" on":"")+'" data-id="'+b.id+'">'+(seen.has(b.id)?"✓ ":"")+esc(b.n)+'</button>').join("");
   $$("#lifelist .chp").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
   $("#entries").innerHTML = log.length ? log.map(e=>{
     const b = BIRDS.find(x=>x.id===e.bird);
-    return '<div class="entry"><img src="img/'+(b?b.id:"eagle")+'.webp" alt=""><div class="t"><b>'+esc(b?b.n:e.bird)+'</b><small>'+fmtDate(e.date)+' · '+esc(e.place)+(e.count?' · '+esc(e.count)+' seen':'')+'</small>'+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div><button class="x" data-id="'+esc(e.id)+'" aria-label="Delete sighting">×</button></div>';
-  }).join("") : '<p class="empty">No sightings yet. Log your first Ketchikan bird above.</p>';
-  $$("#entries .x").forEach(x=>x.onclick=()=>{ save(LOG_KEY, getLog().filter(e=>e.id!==x.dataset.id)); renderJournal(); renderGuide(); toast("Sighting removed."); });
+    return '<div class="entry" data-id="'+esc(e.id)+'">'+(e.thumb?'<img src="'+e.thumb+'" alt="Sighting photo">':'<img src="img/'+(b?b.id:"eagle")+'.webp" alt="">')+'<div class="t"><b>'+esc(b?b.n:e.bird)+'</b><small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.place)+(e.count?' · '+esc(e.count)+' seen':'')+(entryLL(e)?' · 📍':'')+'</small>'+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div>'+(entryLL(e)?'<button class="x showpin" data-id="'+esc(e.id)+'" aria-label="Show on map" style="font-size:15px">📍</button>':'')+'<button class="x del" data-id="'+esc(e.id)+'" aria-label="Delete sighting">×</button></div>';
+  }).join("") : '<p class="empty">'+(all.length?'No sightings match these filters.':'No sightings yet. Log your first Ketchikan bird above, or save one from Identify.')+'</p>';
+  $$("#entries .del").forEach(x=>x.onclick=()=>deleteSighting(x.dataset.id));
+  $$("#entries .showpin").forEach(x=>x.onclick=()=>{ const e=getLog().find(y=>y.id===x.dataset.id); const ll=e&&entryLL(e); if(ll&&MAP){ MAP.setView(ll,14); $("#sightmap").scrollIntoView({behavior:"smooth"}); MARKERS.eachLayer(m=>{ if(m.getLatLng && Math.abs(m.getLatLng().lat-ll[0])<1e-6) m.openPopup(); }); } });
+  $("#lifecount").textContent = seen.size+" / "+BIRDS.length+" logged";
+  renderMarkers(false);
 }
 function initJournal(){
   $("#f-bird").innerHTML = BIRDS.map(b=>'<option value="'+b.id+'">'+esc(b.n)+'</option>').join("");
   $("#f-place").innerHTML = SPOTS.map(s=>'<option>'+esc(s)+'</option>').join("");
+  $("#f-habitat").innerHTML = '<option value="">Not sure</option>'+Object.keys(HAB_LABEL).map(k=>'<option value="'+k+'">'+HAB_LABEL[k]+'</option>').join("");
   $("#f-date").value = today();
+  $("#mapBird").innerHTML = '<option value="all">All species</option>'+BIRDS.map(b=>'<option value="'+b.id+'">'+esc(b.n)+'</option>').join("");
+  $("#mapBird").onchange=e=>{ mapFilter.bird=e.target.value; renderJournal(); };
+  $("#mapSeason").onchange=e=>{ mapFilter.season=e.target.value; renderJournal(); };
+  $("#mapQ").oninput=e=>{ mapFilter.q=e.target.value; renderJournal(); };
+  $("#useLoc").onclick=()=>useMyLocation();
+  $("#dropPin").onclick=()=>{ if(!MAP){ toast("The map isn't loaded. Use “Use my location” instead."); return; } PLACING=!PLACING; $("#mapWrap").classList.toggle("placing",PLACING); $("#dropPin").textContent=PLACING?"Tap the map to place your pin":"📌 Drop a pin on the map"; if(PLACING){ $("#sightmap").scrollIntoView({behavior:"smooth", block:"center"}); toast("Tap the map where you saw the bird."); } };
+  $("#clearPin").onclick=()=>{ PENDING=null; $("#pinInfo").textContent="No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot."; renderMarkers(false); };
+  $("#pinInfo").textContent="No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot.";
+  $("#thumbPick").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ SIGHT.pendingThumb=await makeThumb(await shrinkImage(await fileToDataURL(f), 800)); $("#thumbPrev").src=SIGHT.pendingThumb; $("#thumbPrev").hidden=false; }catch(err){ toast(err.message);} e.target.value=""; };
   $("#logForm").onsubmit = e=>{
     e.preventDefault();
     const placeSel = $("#f-place").value, other = $("#f-other").value.trim();
     const place = placeSel.startsWith("Other") ? (other||"Other") : placeSel;
     const log = getLog();
-    log.push({id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), bird:$("#f-bird").value, date:$("#f-date").value||today(), place, count: $("#f-count").value, notes: $("#f-notes").value.trim()});
-    if(save(LOG_KEY, log)){ toast("Sighting saved to your journal."); $("#f-notes").value=""; $("#f-count").value=""; renderJournal(); renderGuide(); }
+    const ent = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), bird:$("#f-bird").value, date:$("#f-date").value||today(), place, count: $("#f-count").value, notes: $("#f-notes").value.trim()};
+    if($("#f-time").value) ent.time=$("#f-time").value;
+    if($("#f-habitat").value) ent.habitat=$("#f-habitat").value;
+    if(PENDING){ ent.lat=PENDING.lat; ent.lng=PENDING.lng; }
+    if(SIGHT.pendingThumb) ent.thumb=SIGHT.pendingThumb;
+    log.push(ent);
+    if(save(LOG_KEY, log)){ toast("Sighting saved to your map & log."); $("#f-notes").value=""; $("#f-count").value=""; PENDING=null; SIGHT.pendingThumb=null; $("#thumbPrev").hidden=true; $("#pinInfo").textContent="No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot."; renderJournal(); renderGuide(); renderMarkers(true); }
   };
   $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !$("#f-place").value.startsWith("Other"); };
-  $("#exportBtn").onclick = ()=>{ const log=getLog(); download(APP_CONFIG.storageKey+"-sightings-"+today()+".json", JSON.stringify({app:APP_CONFIG.name, type:"sightings", exported:new Date().toISOString(), entries:log},null,2)); toast("Journal exported."); };
-  $("#importBtn").onclick = ()=>$("#importFile").click();
-  $("#importFile").onchange = async e=>{
+}
+
+/* ===================== BirdDex v0.4: Settings (key · backup · journal tools) ===================== */
+function backupObject(){
+  const data={};
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith(APP_CONFIG.storageKey) && k!==KEY_STORE) data[k]=localStorage.getItem(k); } }catch(e){}
+  return {app:APP_CONFIG.name, type:"birddex-backup", version:APP_CONFIG.version, exported:new Date().toISOString(), sightings:getLog(), data};
+}
+function initSettings(){
+  const ks=$("#keyStatus");
+  const showKey=()=>{ const k=getKey(); ks.textContent = k ? "Key saved on this device (ends in …"+k.slice(-4)+")." : "No key saved. Identify works offline for bird calls; Claude photo/video ID needs a key."; $("#modelSel").value=getModel(); };
+  $("#modelSel").innerHTML = MODELS.map(m=>'<option value="'+m[0]+'">'+esc(m[1])+'</option>').join("");
+  $("#modelSel").onchange=e=>{ try{ localStorage.setItem(MODEL_STORE, e.target.value); }catch(err){} toast("Model saved."); updateIdButtons(); };
+  $("#keySave").onclick=async()=>{
+    const v=($("#keyIn").value||"").replace(/[\s"'\u201c\u201d\u2018\u2019]/g,"");
+    if(!v){ ks.textContent="The box is empty. Paste your key first."; return; }
+    if(!/^sk-ant-/.test(v)){ ks.textContent="That doesn't look like an Anthropic key. It should start with sk-ant-"; return; }
+    try{ localStorage.setItem(KEY_STORE, v); }catch(e){ ks.textContent="This browser would not save it (private browsing?)."; return; }
+    $("#keyIn").value=""; ks.textContent="Saved. Testing the key…";
+    try{ const r=await fetch("https://api.anthropic.com/v1/models?limit=1",{headers:{"x-api-key":v,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}}); const j=await r.json().catch(()=>({}));
+      ks.textContent = r.ok ? "✅ Key saved and working! Claude Identify is on." : "Saved, but the key test failed: "+((j.error&&j.error.message)||("HTTP "+r.status));
+    }catch(e){ ks.textContent="Saved, but could not reach Anthropic to test it ("+(e.message||e)+")."; }
+    updateIdButtons();
+  };
+  $("#keyTest").onclick=async()=>{ const k=getKey(); if(!k){ ks.textContent="No key saved yet."; return; } ks.textContent="Testing…";
+    try{ const r=await fetch("https://api.anthropic.com/v1/models?limit=1",{headers:{"x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}}); const j=await r.json().catch(()=>({})); ks.textContent=r.ok?"✅ Key is working.":"Key test failed: "+((j.error&&j.error.message)||("HTTP "+r.status)); }catch(e){ ks.textContent="Could not reach Anthropic ("+(e.message||e)+")."; } };
+  $("#keyRemove").onclick=()=>{ try{ localStorage.removeItem(KEY_STORE); }catch(e){} showKey(); updateIdButtons(); toast("Key removed from this device."); };
+  $("#backupExport").onclick=()=>{ download(APP_CONFIG.storageKey+"-backup-"+today()+".json", JSON.stringify(backupObject(),null,2)); toast("Backup exported (your API key is never included)."); };
+  $("#backupImport").onclick=()=>$("#backupFile").click();
+  $("#backupFile").onchange=async e=>{
     const f=e.target.files[0]; if(!f) return;
-    try{ const j=JSON.parse(await f.text()); const arr=Array.isArray(j)?j:j.entries; if(!Array.isArray(arr)) throw 0;
+    try{
+      const j=JSON.parse(await f.text());
+      const arr = Array.isArray(j) ? j : (j.sightings || j.entries);
+      if(!Array.isArray(arr)) throw 0;
       const log=getLog(); const ids=new Set(log.map(x=>x.id)); let added=0;
-      arr.forEach(x=>{ if(x && x.bird && !ids.has(x.id)){ log.push(x); added++; } });
-      save(LOG_KEY, log); renderJournal(); renderGuide(); toast(added+" sightings imported.");
-    }catch(err){ toast("That file is not a sighting journal export."); }
+      arr.forEach(x=>{ if(x && x.bird){ if(!x.id) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6); if(!ids.has(x.id)){ log.push(x); ids.add(x.id); added++; } } });
+      save(LOG_KEY, log);
+      if(j && j.data && typeof j.data==="object"){ Object.keys(j.data).forEach(k=>{ if(k.startsWith(APP_CONFIG.storageKey) && k!==LOG_KEY && k!==KEY_STORE && localStorage.getItem(k)==null) try{ localStorage.setItem(k, j.data[k]); }catch(err){} }); }
+      renderJournal(); renderGuide(); renderMarkers(true); toast(added+" sightings restored from backup.");
+    }catch(err){ toast("That file is not a BirdDex backup."); }
     e.target.value="";
   };
+  showKey();
 }
-function render(){ if(view==="guide") renderGuide(); if(view==="calendar") renderCalendar(); if(view==="journal") renderJournal(); }
+function showDexSub(which){
+  $("#dexGuide").hidden = which!=="guide";
+  $("#dexCal").hidden = which!=="cal";
+  $$("#dexSeg button").forEach(b=>{ const on=b.dataset.sub===which; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  if(which==="cal") renderCalendar();
+}
+
 document.addEventListener("DOMContentLoaded", ()=>{
-  initCommon(); initJournal();
+  initCommon(); initJournal(); initIdentify(); initSettings();
+  $$("#dexSeg button").forEach(b=>b.onclick=()=>showDexSub(b.dataset.sub));
+  $("#videoBtn").onclick=()=>$("#videoPick").click();
+  $("#audioBtn").onclick=()=>$("#audioPick").click();
+  $("#thumbBtn").onclick=()=>$("#thumbPick").click();
+  $("#themeSet").onclick=()=>$("#theme").click();
   $("#q").addEventListener("input", e=>{ query=e.target.value; renderGuide(); });
   $("#credits").innerHTML = BIRDS.map(b=>'<li>'+esc(b.n)+' — '+esc(CREDITS[b.id]||"")+'</li>').join("");
   showView("guide");
